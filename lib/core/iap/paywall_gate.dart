@@ -1,3 +1,4 @@
+import '../analytics/analytics_service.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,6 +10,7 @@ enum PaywallReason { onboarding, circles, export, reminders, welcome }
 /// Opens the paywall and returns true when the user is Pro afterwards. When
 /// the user closes the first paywall, the one-time welcome offer follows.
 Future<bool> openPaywall(BuildContext context, PaywallReason reason) async {
+  AnalyticsService.log('paywall_open', {'reason': reason.name});
   await context.push<void>('/paywall', extra: reason);
   if (!context.mounted) return ProService.isPro.value;
   if (!ProService.isPro.value && await ProService.welcomeAvailable()) {

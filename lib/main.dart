@@ -5,12 +5,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
 import 'core/ads/ad_service.dart';
+import 'core/firebase/firebase_boot.dart';
 import 'core/iap/pro_service.dart';
 import 'core/reminders.dart';
 import 'core/store/app_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Firebase (Crashlytics + Analytics) starts in the background.
+  FirebaseBoot.start();
 
   final initial = await loadInitialState();
 

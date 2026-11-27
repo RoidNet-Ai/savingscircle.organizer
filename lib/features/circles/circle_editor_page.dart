@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/analytics/analytics_service.dart';
 import '../../core/ads/ad_service.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/circle.dart';
@@ -202,6 +203,7 @@ class _CircleEditorPageState extends ConsumerState<CircleEditorPage> {
     } else {
       context.pop();
     }
+    AnalyticsService.log('circle_saved');
     AdService.maybeShowInterstitial();
   }
 

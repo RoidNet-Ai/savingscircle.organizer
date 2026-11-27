@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/update/app_update_service.dart';
 import '../../core/config/iap_config.dart';
 import '../../core/iap/paywall_gate.dart';
 import '../../core/iap/pro_service.dart';
@@ -25,6 +26,7 @@ class HomePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    AppUpdateService.instance.checkOnce(context);
     final app = ref.watch(appProvider);
     final theme = Theme.of(context);
     final lang = Localizations.localeOf(context).languageCode;
