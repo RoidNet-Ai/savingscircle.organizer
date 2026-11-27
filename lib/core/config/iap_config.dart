@@ -25,6 +25,8 @@ class IAPConfig {
   static const String productYearly = 'com.roidnet.savingscircle.pro_yearly';
   static const String productLifetime =
       'com.roidnet.savingscircle.pro_lifetime';
+  static const String productYearlyWelcome =
+      'com.roidnet.savingscircle.pro_yearly_welcome';
 
   /// Days of free trial on the yearly plan (set on the product in the store).
   static const int trialDays = 3;

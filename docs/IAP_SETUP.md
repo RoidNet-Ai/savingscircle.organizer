@@ -11,7 +11,7 @@ Nothing is created yet. Until the keys below are set, purchases are off and ever
 | Monthly | com.roidnet.savingscircle.pro_monthly | subscription | $3.99 | |
 | Yearly (default) | com.roidnet.savingscircle.pro_yearly | subscription | $19.99 | 3-day free trial offer |
 | Lifetime | com.roidnet.savingscircle.pro_lifetime | non-consumable | $39.99 | |
-| Welcome offer yearly | create a separate discounted yearly product, about 45% off | subscription | about $10.99 | no trial |
+| Welcome offer yearly | com.roidnet.savingscircle.pro_yearly_welcome | subscription | $9.99 (50% off) | no trial |
 
 ## RevenueCat
 - Entitlement id: `pro` (attach all products above, including the welcome one).
