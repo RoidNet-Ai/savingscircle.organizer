@@ -109,7 +109,7 @@ class _DateBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final month = DateFormat.MMM(lang == 'ar' ? 'ar' : 'en').format(date);
+    final month = DateFormat.MMM(numberLocale(lang)).format(date);
     return Container(
       width: 54,
       padding: const EdgeInsets.symmetric(vertical: 8),

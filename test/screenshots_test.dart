@@ -65,7 +65,7 @@ void main() {
     WidgetTester tester,
     String name,
     Widget page, {
-    required bool arabic,
+    required String lang,
     bool membersTab = false,
     double scroll = 0,
   }) async {
@@ -77,23 +77,28 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          initialStateProvider.overrideWithValue(seedState(arabic: arabic, extra: true)),
+          initialStateProvider.overrideWithValue(seedState(lang: lang, extra: true)),
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
-          locale: Locale(arabic ? 'ar' : 'en'),
-          supportedLocales: const [Locale('en'), Locale('ar')],
+          locale: Locale(lang),
+          supportedLocales: const [
+            Locale('en'),
+            Locale('ar'),
+            Locale('fr'),
+            Locale('es'),
+          ],
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           theme: appTheme(Brightness.light,
-              Color(seedState(arabic: arabic, extra: true).accentColor),
-              arabic: arabic),
+              Color(seedState(lang: lang, extra: true).accentColor),
+              arabic: lang == 'ar'),
           home: page,
         ),
       ),
     );
     await tester.pumpAndSettle();
     if (membersTab) {
-      await tester.tap(find.text(Strings(arabic ? 'ar' : 'en').t('tabMembers')));
+      await tester.tap(find.text(Strings(lang).t('tabMembers')));
       await tester.pumpAndSettle();
     }
     if (scroll > 0) {
@@ -101,28 +106,28 @@ void main() {
       await tester.pumpAndSettle();
     }
     await expectLater(find.byType(MaterialApp),
-        matchesGoldenFile('goldens/${name}_${arabic ? 'ar' : 'en'}.png'));
+        matchesGoldenFile('goldens/${name}_$lang.png'));
   }
 
   group('screenshots', () {
-    for (final arabic in [false, true]) {
-      testWidgets('home ${arabic ? "AR" : "EN"}',
-          (t) => shot(t, 'home', const HomePage(), arabic: arabic));
-      testWidgets('detail ${arabic ? "AR" : "EN"}',
+    for (final lang in ['en', 'ar', 'fr', 'es']) {
+      testWidgets('home ${lang.toUpperCase()}',
+          (t) => shot(t, 'home', const HomePage(), lang: lang));
+      testWidgets('detail ${lang.toUpperCase()}',
           (t) => shot(t, 'detail', const CircleDetailPage(circleId: 'c1'),
-              arabic: arabic));
-      testWidgets('members ${arabic ? "AR" : "EN"}',
+              lang: lang));
+      testWidgets('members ${lang.toUpperCase()}',
           (t) => shot(t, 'members', const CircleDetailPage(circleId: 'c3'),
-              arabic: arabic, membersTab: true));
-      testWidgets('reminders ${arabic ? "AR" : "EN"}',
+              lang: lang, membersTab: true));
+      testWidgets('reminders ${lang.toUpperCase()}',
           (t) => shot(t, 'reminders', const SettingsPage(),
-              arabic: arabic, scroll: 650));
-      testWidgets('schedule ${arabic ? "AR" : "EN"}',
-          (t) => shot(t, 'schedule', const SchedulePage(), arabic: arabic));
-      testWidgets('guide ${arabic ? "AR" : "EN"}',
-          (t) => shot(t, 'guide', const GuidePage(), arabic: arabic));
-      testWidgets('settings ${arabic ? "AR" : "EN"}',
-          (t) => shot(t, 'settings', const SettingsPage(), arabic: arabic));
+              lang: lang, scroll: 650));
+      testWidgets('schedule ${lang.toUpperCase()}',
+          (t) => shot(t, 'schedule', const SchedulePage(), lang: lang));
+      testWidgets('guide ${lang.toUpperCase()}',
+          (t) => shot(t, 'guide', const GuidePage(), lang: lang));
+      testWidgets('settings ${lang.toUpperCase()}',
+          (t) => shot(t, 'settings', const SettingsPage(), lang: lang));
     }
   });
 }

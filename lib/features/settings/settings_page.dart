@@ -111,6 +111,8 @@ class SettingsPage extends ConsumerWidget {
               subtitle: Text(switch (app.localeCode) {
                 'en' => context.tr('langEn'),
                 'ar' => context.tr('langAr'),
+                'fr' => context.tr('langFr'),
+                'es' => context.tr('langEs'),
                 _ => context.tr('langSystem'),
               }),
               trailing: const Icon(Icons.chevron_right_rounded),
@@ -135,6 +137,10 @@ class SettingsPage extends ConsumerWidget {
                               value: 'en', title: Text(context.tr('langEn'))),
                           RadioListTile<String>(
                               value: 'ar', title: Text(context.tr('langAr'))),
+                          RadioListTile<String>(
+                              value: 'fr', title: Text(context.tr('langFr'))),
+                          RadioListTile<String>(
+                              value: 'es', title: Text(context.tr('langEs'))),
                         ],
                       ),
                     ),

@@ -72,9 +72,18 @@ class SavingsCircleApp extends ConsumerWidget {
       routerConfig: _router,
       onGenerateTitle: (context) => context.tr('appName'),
       locale: locale,
-      supportedLocales: const [Locale('en'), Locale('ar')],
+      supportedLocales: const [
+        Locale('en'),
+        Locale('ar'),
+        Locale('fr'),
+        Locale('es'),
+      ],
       localeResolutionCallback: (l, supported) {
-        if (l != null && l.languageCode == 'ar') return const Locale('ar');
+        if (l != null) {
+          for (final s in supported) {
+            if (s.languageCode == l.languageCode) return s;
+          }
+        }
         return const Locale('en');
       },
       localizationsDelegates: GlobalMaterialLocalizations.delegates,

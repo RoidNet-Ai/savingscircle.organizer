@@ -17,7 +17,7 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - name: Generate golden screenshots (EN + AR)
+      - name: Generate golden screenshots (EN, AR, FR, ES)
         env:
           GENERATE_SCREENSHOTS: '1'
         run: flutter test test/screenshots_test.dart --update-goldens

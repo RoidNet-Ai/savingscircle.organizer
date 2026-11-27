@@ -29,11 +29,17 @@ class AppConfig {
       'https://roidnet.com/l/wa-channel/?utm_source=$packageSuffix';
 
   static String getWhatsappUrl(String languageCode) {
-    final isArabic = languageCode == 'ar';
-    final appName = isArabic ? appNameAr : appNameEn;
-    final message = isArabic
-        ? 'السلام عليكم، أنا قادم من تطبيق ($appName) وأرغب في الاستفسار عن خدمات تطوير التطبيقات مخصصة.'
-        : 'Hello, I am coming from ($appName) app and I want to inquire about custom app development services.';
+    final appName = languageCode == 'ar' ? appNameAr : appNameEn;
+    final message = switch (languageCode) {
+      'ar' =>
+        'السلام عليكم، أنا قادم من تطبيق ($appName) وأرغب في الاستفسار عن خدمات تطوير التطبيقات مخصصة.',
+      'fr' =>
+        'Bonjour, je viens de l\'application ($appName) et je souhaite me renseigner sur le développement d\'applications sur mesure.',
+      'es' =>
+        'Hola, vengo de la app ($appName) y quiero información sobre el desarrollo de apps a medida.',
+      _ =>
+        'Hello, I am coming from ($appName) app and I want to inquire about custom app development services.',
+    };
     return 'https://wa.me/${whatsappNumber.replaceAll('+', '').replaceAll(' ', '')}?text=${Uri.encodeComponent(message)}';
   }
 

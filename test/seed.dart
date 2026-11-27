@@ -3,10 +3,16 @@ import 'package:savings_circle/core/store/app_store.dart';
 
 /// Realistic demo data used by widget tests and the screenshot generator.
 /// Dates are relative to today so statuses (due soon, paid out) look right.
-AppState seedState({bool arabic = false, bool extra = false}) {
-  final names = arabic
-      ? ['أحمد', 'سارة', 'عمر', 'ليلى', 'خالد', 'نور', 'يوسف', 'هدى']
-      : ['Ahmed', 'Sara', 'Omar', 'Layla', 'Khaled', 'Noor', 'Yusuf', 'Huda'];
+AppState seedState({bool arabic = false, bool extra = false, String lang = ''}) {
+  final code = lang.isNotEmpty ? lang : (arabic ? 'ar' : 'en');
+  String pick(String en, String ar, String fr, String es) =>
+      switch (code) { 'ar' => ar, 'fr' => fr, 'es' => es, _ => en };
+  final names = switch (code) {
+    'ar' => ['أحمد', 'سارة', 'عمر', 'ليلى', 'خالد', 'نور', 'يوسف', 'هدى'],
+    'fr' => ['Karim', 'Awa', 'Sophie', 'Moussa', 'Fatou', 'Julien', 'Nadia', 'Ibrahim'],
+    'es' => ['Carlos', 'Lupita', 'Diego', 'Marisol', 'Javier', 'Ximena', 'Andrés', 'Rosa'],
+    _ => ['Ahmed', 'Sara', 'Omar', 'Layla', 'Khaled', 'Noor', 'Yusuf', 'Huda'],
+  };
   List<Member> members(String prefix, int n) => [
         for (var i = 0; i < n; i++) Member(id: '$prefix$i', name: names[i]),
       ];
@@ -22,7 +28,7 @@ AppState seedState({bool arabic = false, bool extra = false}) {
   };
   final c1 = Circle(
     id: 'c1',
-    name: arabic ? 'جمعية العائلة' : 'Family circle',
+    name: pick('Family circle', 'جمعية العائلة', 'Tontine famille', 'Tanda familiar'),
     amount: 1000,
     currency: 'SAR',
     frequency: Frequency.monthly,
@@ -30,9 +36,7 @@ AppState seedState({bool arabic = false, bool extra = false}) {
     members: family,
     paid: familyPaid,
     payouts: {0, 1, 2},
-    note: arabic
-        ? 'الدفع قبل يوم 5 من كل شهر. المتأخر يؤجَّل للدور القادم.'
-        : 'Pay by the 5th of each month. Late payments wait for the next round.',
+    note: pick('Pay by the 5th of each month. Late payments wait for the next round.', 'الدفع قبل يوم 5 من كل شهر. المتأخر يؤجَّل للدور القادم.', 'Payer avant le 5 de chaque mois. Un retard attend le tour suivant.', 'Pagar antes del día 5 de cada mes. Los pagos tardíos esperan a la siguiente ronda.'),
     colorValue: 0xFF00796B,
   );
 
@@ -40,7 +44,7 @@ AppState seedState({bool arabic = false, bool extra = false}) {
   final work = members('w', 6);
   final c2 = Circle(
     id: 'c2',
-    name: arabic ? 'جمعية الموظفين' : 'Coworkers circle',
+    name: pick('Coworkers circle', 'جمعية الموظفين', 'Tontine collègues', 'Tanda del trabajo'),
     amount: 250,
     currency: 'SAR',
     frequency: Frequency.weekly,
@@ -57,7 +61,7 @@ AppState seedState({bool arabic = false, bool extra = false}) {
   // Friends circle: starts soon, nothing recorded yet.
   final c3 = Circle(
     id: 'c3',
-    name: arabic ? 'جمعية الأصدقاء' : 'Friends circle',
+    name: pick('Friends circle', 'جمعية الأصدقاء', 'Tontine entre amis', 'Cundina de amigos'),
     amount: 100,
     currency: 'USD',
     frequency: Frequency.monthly,
@@ -73,7 +77,7 @@ AppState seedState({bool arabic = false, bool extra = false}) {
     more.addAll([
       Circle(
         id: 'c4',
-        name: arabic ? 'جمعية الجيران' : 'Neighbors circle',
+        name: pick('Neighbors circle', 'جمعية الجيران', 'Tontine du quartier', 'Tanda de vecinos'),
         amount: 500,
         currency: 'SAR',
         frequency: Frequency.monthly,
@@ -89,7 +93,7 @@ AppState seedState({bool arabic = false, bool extra = false}) {
       ),
       Circle(
         id: 'c5',
-        name: arabic ? 'جمعية العيد' : 'Eid savings',
+        name: pick('Eid savings', 'جمعية العيد', 'Épargne de fin d\'année', 'Ahorro de fin de año'),
         amount: 300,
         currency: 'AED',
         frequency: Frequency.biweekly,
@@ -103,7 +107,7 @@ AppState seedState({bool arabic = false, bool extra = false}) {
   return AppState(
     circles: [c1, c2, c3, ...more],
     remindersOn: extra,
-    localeCode: arabic ? 'ar' : 'en',
+    localeCode: code,
     defaultCurrency: 'SAR',
   );
 }

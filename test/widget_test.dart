@@ -19,7 +19,12 @@ Widget wrap(Widget child, {bool arabic = false, AppState? state}) {
     ],
     child: MaterialApp(
       locale: Locale(arabic ? 'ar' : 'en'),
-      supportedLocales: const [Locale('en'), Locale('ar')],
+      supportedLocales: const [
+        Locale('en'),
+        Locale('ar'),
+        Locale('fr'),
+        Locale('es'),
+      ],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       home: child,
     ),
