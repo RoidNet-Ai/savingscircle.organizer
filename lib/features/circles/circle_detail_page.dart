@@ -380,10 +380,10 @@ class _MembersTab extends ConsumerWidget {
         ),
         Expanded(
           child: ReorderableListView.builder(
-            padding: const EdgeInsetsDirectional.fromSTEB(8, 4, 8, 24),
+            padding: const EdgeInsets.fromLTRB(8, 4, 8, 24),
             buildDefaultDragHandles: canReorder,
             itemCount: c.members.length,
-            onReorder: (a, b) => ctrl.reorder(c.id, a, b),
+            onReorderItem: (a, b) => ctrl.reorder(c.id, a, b),
             itemBuilder: (context, i) {
               final m = c.members[i];
               return ListTile(

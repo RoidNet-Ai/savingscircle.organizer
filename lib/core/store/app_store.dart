@@ -178,11 +178,11 @@ class AppController extends Notifier<AppState> {
         return c.copyWith(members: list);
       });
 
+  /// [newIndex] is the position after the item was removed (onReorderItem).
   void reorder(String circleId, int oldIndex, int newIndex) =>
       _update(circleId, (c) {
         if (c.hasActivity) return c;
         final list = [...c.members];
-        if (newIndex > oldIndex) newIndex -= 1;
         list.insert(newIndex, list.removeAt(oldIndex));
         return c.copyWith(members: list);
       });
