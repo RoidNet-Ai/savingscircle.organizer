@@ -26,6 +26,17 @@ void main() {
   }
 
   setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+      const MethodChannel('dev.fluttercommunity.plus/package_info'),
+      (call) async => <String, dynamic>{
+        'appName': 'Savings Circle',
+        'packageName': 'com.roidnet.savingscircle.organizer',
+        'version': '1.0.0',
+        'buildNumber': '1',
+      },
+    );
     // Real fonts so goldens show actual typography (incl. Arabic).
     for (final f in [
       'Almarai-Regular.ttf',
