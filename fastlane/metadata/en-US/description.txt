@@ -45,6 +45,10 @@ This is a record-keeping app. It does not hold, collect or move money. Your circ
 
 The free version runs 1 savings circle. Pro (subscription or one-time purchase, your choice) unlocks unlimited circles, due-date reminders, CSV export and member statements, and removes ads. You can restore your purchases any time.
 
+❓ How Does a Savings Circle Work?
+
+In a savings circle every member pays the same amount each round, and one member takes the whole pot. A circle of 8 members paying 1,000 a month pays out 8,000 every month, and after 8 months everyone has received once. People call it jamiya in Arabic, susu in West Africa and the Caribbean, kameti in Pakistan and India, paluwagan in the Philippines and tanda in Mexico. The app builds this schedule for you and keeps it clear and fair for the whole group.
+
 🌟 Who Is This Jamiya App For?
 
 Organizers of a family jamiya, office committee, neighborhood susu or friends' paluwagan. Also for members who want a clear view of the savings circle schedule and their payout turn.
