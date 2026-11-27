@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../config/ad_config.dart';
@@ -42,7 +42,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
     _loading = true;
     final width = MediaQuery.of(context).size.width.truncate();
     final size =
-        await AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(width);
+        await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width);
     if (size == null || !mounted) {
       _loading = false;
       return;

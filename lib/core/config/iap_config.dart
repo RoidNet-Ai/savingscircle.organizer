@@ -20,7 +20,7 @@ class IAPConfig {
   static const String welcomeOfferingId = 'welcome';
 
   /// Store product ids, to create in Play Console, App Store Connect and
-  /// RevenueCat: com.roidnet.<app>.<product>.
+  /// RevenueCat: `com.roidnet.<app>.<product>`.
   static const String productMonthly = 'com.roidnet.savingscircle.pro_monthly';
   static const String productYearly = 'com.roidnet.savingscircle.pro_yearly';
   static const String productLifetime =
