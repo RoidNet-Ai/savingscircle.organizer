@@ -12,6 +12,7 @@ jobs:
     env:
       FIREBASE_PROJECT: roidnet-ai
       ANDROID_PACKAGE: com.roidnet.savingscircle.organizer
+      IOS_BUNDLE: com.roidnet.savingscircle.organizer
     steps:
       - name: Authenticate and register Android app
         env:
@@ -69,4 +70,34 @@ jobs:
           jq -r '.configFilename' cfg.json
           jq -r '.configFileContents' cfg.json | base64 -d > google-services.json
           jq -r '"config: project_id=\(.project_info.project_id) package=\(.client[0].client_info.android_client_info.package_name) clients=\(.client|length)"' google-services.json
-          rm -f "$KEY" google-services.json cfg.json
+          mkdir -p out && cp google-services.json out/google-services.json
+          # iOS app
+          code=$(curl -s -o iapps.json -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "$API/projects/$FIREBASE_PROJECT/iosApps")
+          echo "list ios apps: HTTP $code"
+          [ "$code" = 200 ] || { jq -r '.error.message' iapps.json; exit 1; }
+          IAPP=$(jq -r --arg p "$IOS_BUNDLE" '[.apps[]? | select(.bundleId==$p) | .appId][0] // empty' iapps.json)
+          if [ -z "$IAPP" ]; then
+            code=$(curl -s -o icreate.json -w '%{http_code}' -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+              -d "{\"bundleId\":\"$IOS_BUNDLE\",\"displayName\":\"Savings Circle & Jamiya iOS\"}" "$API/projects/$FIREBASE_PROJECT/iosApps")
+            echo "create ios app: HTTP $code"
+            [ "$code" = 200 ] || { jq -r '.error.message' icreate.json; exit 1; }
+            OP=$(jq -r '.name' icreate.json)
+            for i in $(seq 1 20); do
+              curl -s -H "Authorization: Bearer $TOKEN" "$API/$OP" > iop.json
+              [ "$(jq -r '.done // false' iop.json)" = true ] && break
+              sleep 3
+            done
+            IAPP=$(jq -r '.response.appId // empty' iop.json)
+          fi
+          [ -n "$IAPP" ] || { echo "no ios appId"; exit 1; }
+          echo "ios appId: $IAPP"
+          code=$(curl -s -o icfg.json -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "$API/projects/$FIREBASE_PROJECT/iosApps/$IAPP/config")
+          echo "get ios config: HTTP $code"
+          [ "$code" = 200 ] || { jq -r '.error.message' icfg.json; exit 1; }
+          jq -r '.configFileContents' icfg.json | base64 -d > out/GoogleService-Info.plist
+          rm -f "$KEY" google-services.json cfg.json icfg.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firebase-config
+          path: out/
+          retention-days: 1
