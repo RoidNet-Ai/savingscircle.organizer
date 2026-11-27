@@ -80,7 +80,8 @@ AppState seedState({bool arabic = false, bool extra = false}) {
         startDate: dateKey(DateTime(now.year, now.month - 1, now.day + 9)),
         members: members('n', 7),
         paid: {
-          for (final m in members('n', 7)) '0|${m.id}',
+          // Two members are late on round 1 (shown on the home screen).
+          for (var i = 0; i < 5; i++) '0|n$i',
           for (var i = 0; i < 2; i++) '1|n$i',
         },
         payouts: {0},
@@ -101,6 +102,7 @@ AppState seedState({bool arabic = false, bool extra = false}) {
 
   return AppState(
     circles: [c1, c2, c3, ...more],
+    remindersOn: extra,
     localeCode: arabic ? 'ar' : 'en',
     defaultCurrency: 'SAR',
   );
