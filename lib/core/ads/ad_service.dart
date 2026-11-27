@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../config/ad_config.dart';
+import '../iap/pro_service.dart';
 
 /// Consent (UMP), interstitial and app open ads. Every call is safe to make
 /// when ads are disabled or the SDK is not ready: it simply does nothing.
@@ -28,7 +29,8 @@ class AdService {
 
   /// Consent first, then the SDK. Call once at startup (not awaited).
   static Future<void> start() async {
-    if (!AdConfig.adsEnabled || _started) return;
+    // Pro users never see ads, so consent is not needed either.
+    if (!AdConfig.adsEnabled || _started || ProService.isPro.value) return;
     _started = true;
     try {
       final done = Completer<void>();
@@ -117,7 +119,7 @@ class AdService {
   /// Shows an interstitial at a natural break, at most once every 3 minutes.
   static void maybeShowInterstitial() {
     final ad = _interstitial;
-    if (!_sdkReady || ad == null || _showing) return;
+    if (!_sdkReady || ad == null || _showing || ProService.isPro.value) return;
     final last = _lastInterstitial;
     if (last != null &&
         DateTime.now().difference(last) < const Duration(minutes: 3)) {
@@ -167,7 +169,7 @@ class AdService {
 
   static void _showAppOpenOnResume() {
     final ad = _appOpen;
-    if (!_sdkReady || ad == null || _showing) return;
+    if (!_sdkReady || ad == null || _showing || ProService.isPro.value) return;
     final paused = _pausedAt;
     if (paused == null ||
         DateTime.now().difference(paused) < const Duration(seconds: 15)) {

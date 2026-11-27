@@ -2,7 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:shared_preferences/shared_preferences.dart';
+
 import '../../core/l10n/strings.dart';
+import '../../core/store/app_store.dart';
+import '../onboarding/onboarding_page.dart';
 
 /// Standardized boot screen: brand mark, progress bar, localized status
 /// texts, and a minimum 1.8 s delay before landing on Home.
@@ -37,9 +41,23 @@ class _SplashPageState extends ConsumerState<SplashPage>
     });
 
     // Minimum boot delay keeps the brand moment readable (RoidNet standard).
-    Future.delayed(const Duration(milliseconds: 1800), () {
-      if (mounted) context.go('/home');
+    Future.delayed(const Duration(milliseconds: 1800), () async {
+      final route = await _firstRoute();
+      if (mounted) context.go(route);
     });
+  }
+
+  /// First launch with no circles goes through onboarding. People who already
+  /// have circles never see it.
+  Future<String> _firstRoute() async {
+    try {
+      if (ref.read(appProvider).circles.isNotEmpty) return '/home';
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool(kOnboardedKey) ?? false) return '/home';
+      return '/onboarding';
+    } catch (_) {
+      return '/home';
+    }
   }
 
   @override

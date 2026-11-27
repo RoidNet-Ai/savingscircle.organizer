@@ -7,7 +7,10 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/ads/ad_service.dart';
+import '../../core/iap/paywall_gate.dart';
+import '../../core/iap/pro_service.dart';
 import '../../core/config/app_config.dart';
+import '../../core/config/iap_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/money.dart';
 import '../../core/reminders.dart';
@@ -104,6 +107,21 @@ class SettingsPage extends ConsumerWidget {
               subtitle: Text(context.tr('restoreSub')),
               onTap: () => _restoreDialog(context, ref),
             ),
+            if (IAPConfig.enabled)
+              ValueListenableBuilder<bool>(
+                valueListenable: ProService.isPro,
+                builder: (context, pro, _) => ListTile(
+                  leading: Icon(pro
+                      ? Icons.workspace_premium_rounded
+                      : Icons.workspace_premium_outlined),
+                  title: Text(
+                      pro ? context.tr('proActive') : context.tr('goPro')),
+                  subtitle: pro ? null : Text(context.tr('proSub')),
+                  onTap: pro
+                      ? null
+                      : () => openPaywall(context, PaywallReason.onboarding),
+                ),
+              ),
             header(context.tr('sectionGeneral')),
             ListTile(
               leading: const Icon(Icons.language_rounded),
@@ -154,8 +172,16 @@ class SettingsPage extends ConsumerWidget {
               subtitle: Text(context.tr('remindersSub')),
               value: app.remindersOn,
               onChanged: (on) async {
-                if (on && !await Reminders.requestPermission()) return;
-                ctrl.setReminders(on);
+                if (!on) {
+                  ctrl.setReminders(false);
+                  return;
+                }
+                if (ProService.limited) {
+                  final ok = await openPaywall(context, PaywallReason.reminders);
+                  if (!ok || !context.mounted) return;
+                }
+                if (!await Reminders.requestPermission()) return;
+                ctrl.setReminders(true);
               },
             ),
             ListTile(

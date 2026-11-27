@@ -1,0 +1,1 @@
+djangui,cagnotte,jamiya,rotative,association,cercle,membres,organisateur,calendrier,paiements

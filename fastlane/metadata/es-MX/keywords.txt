@@ -1,0 +1,1 @@
+app,círculo,turnos,cuotas,miembros,sorteo,organizador,calendario,pagos,rotativo,familia

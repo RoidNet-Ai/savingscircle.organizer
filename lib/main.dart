@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
 import 'core/ads/ad_service.dart';
+import 'core/iap/pro_service.dart';
 import 'core/reminders.dart';
 import 'core/store/app_store.dart';
 
@@ -31,8 +32,9 @@ Future<void> main() async {
   // Re-arm reminders on launch (the system clears them on reboot).
   if (initial.remindersOn) Reminders.sync(initial);
 
-  // Consent, then ads. Not awaited so the first frame is never delayed.
-  AdService.start();
+  // Pro state first (cached, so it is instant), then consent and ads. Ads are
+  // skipped for Pro users. Not awaited: the first frame is never delayed.
+  ProService.init().then((_) => AdService.start());
 
   runApp(ProviderScope(
     overrides: [initialStateProvider.overrideWithValue(initial)],

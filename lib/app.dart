@@ -11,7 +11,10 @@ import 'features/calendar/schedule_page.dart';
 import 'features/circles/circle_detail_page.dart';
 import 'features/circles/circle_editor_page.dart';
 import 'features/guide/guide_page.dart';
+import 'core/iap/paywall_gate.dart';
 import 'features/home/home_page.dart';
+import 'features/onboarding/onboarding_page.dart';
+import 'features/paywall/paywall_page.dart';
 import 'features/settings/settings_page.dart';
 import 'features/splash/splash_page.dart';
 
@@ -46,6 +49,15 @@ final _router = GoRouter(
           CircleEditorPage(circleId: state.pathParameters['id']),
     ),
     GoRoute(path: '/guide', builder: (_, _) => const GuidePage()),
+    GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingPage()),
+    GoRoute(
+      path: '/paywall',
+      builder: (_, state) => PaywallPage(
+        reason: state.extra is PaywallReason
+            ? state.extra! as PaywallReason
+            : PaywallReason.onboarding,
+      ),
+    ),
   ],
 );
 

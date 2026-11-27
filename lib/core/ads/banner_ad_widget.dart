@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../config/ad_config.dart';
+import '../iap/pro_service.dart';
 import 'ad_service.dart';
 
 /// Adaptive banner. Takes no space until an ad has loaded.
@@ -22,11 +23,21 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   void initState() {
     super.initState();
     AdService.ready.addListener(_maybeLoad);
+    ProService.isPro.addListener(_onProChanged);
     WidgetsBinding.instance.addPostFrameCallback((_) => _maybeLoad());
+  }
+
+  void _onProChanged() {
+    if (ProService.isPro.value) {
+      _ad?.dispose();
+      _ad = null;
+      if (mounted) setState(() => _loaded = false);
+    }
   }
 
   Future<void> _maybeLoad() async {
     if (!AdConfig.adsEnabled || !AdService.ready.value) return;
+    if (ProService.isPro.value) return;
     if (_loading || _loaded || !mounted) return;
     _loading = true;
     final width = MediaQuery.of(context).size.width.truncate();
@@ -63,6 +74,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   @override
   void dispose() {
     AdService.ready.removeListener(_maybeLoad);
+    ProService.isPro.removeListener(_onProChanged);
     _ad?.dispose();
     super.dispose();
   }
@@ -70,7 +82,9 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   @override
   Widget build(BuildContext context) {
     final ad = _ad;
-    if (!_loaded || ad == null) return const SizedBox.shrink();
+    if (!_loaded || ad == null || ProService.isPro.value) {
+      return const SizedBox.shrink();
+    }
     return SizedBox(
       width: ad.size.width.toDouble(),
       height: ad.size.height.toDouble(),

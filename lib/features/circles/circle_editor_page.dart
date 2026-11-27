@@ -1,12 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/ads/ad_service.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/circle.dart';
 import '../../core/money.dart';
 import '../../core/store/app_store.dart';
+import '../onboarding/onboarding_page.dart' show kOnboardDateKey, kOnboardGoalKey;
 
 /// Parses a typed amount, accepting Arabic-Indic digits and separators.
 double? parseAmount(String input) {
@@ -91,7 +93,37 @@ class _CircleEditorPageState extends ConsumerState<CircleEditorPage> {
         _color = c.colorValue;
         _locked = c.hasActivity;
       }
+    } else {
+      _prefillFromOnboarding();
     }
+  }
+
+  /// The goal and first date picked in onboarding prefill the first circle.
+  Future<void> _prefillFromOnboarding() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final date = prefs.getString(kOnboardDateKey);
+      final goal = prefs.getString(kOnboardGoalKey);
+      if (!mounted) return;
+      setState(() {
+        if (date != null) {
+          final d = parseDateKey(date);
+          final today = DateTime.now();
+          if (!d.isBefore(DateTime(today.year, today.month, today.day))) {
+            _start = d;
+          }
+        }
+        if (_name.text.isEmpty) {
+          final key = switch (goal) {
+            'family' => 'tplFamily',
+            'friends' => 'tplFriends',
+            'work' => 'tplWork',
+            _ => null,
+          };
+          if (key != null) _name.text = context.tr(key);
+        }
+      });
+    } catch (_) {}
   }
 
   @override

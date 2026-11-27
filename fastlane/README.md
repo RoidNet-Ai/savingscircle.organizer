@@ -5,4 +5,4 @@ Google Play (`fastlane supply`): `fastlane/metadata/android/<locale>/` with titl
 App Store (`fastlane deliver`): `fastlane/metadata/<locale>/` with name, subtitle, keywords, description, promotional_text, release_notes and URLs. Locales: en-US, ar-SA. Screenshots: `fastlane/screenshots/<locale>/` (iPhone 6.9", 1290x2796, numbered in display order).
 Header (3840x1646) and search (1920x1280) images are marketing assets, not uploaded by deliver.
 
-Languages are listed only when the app UI supports them. FR and ES are phase 2.
+Languages: en-US, ar, fr-FR, es-419 (Play); en-US, ar-SA, fr-FR, es-MX (App Store). FR and ES screenshots are added after the screenshots workflow runs for fr and es.

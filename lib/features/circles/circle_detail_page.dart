@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../core/iap/paywall_gate.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/circle.dart';
 import '../../core/money.dart';
@@ -49,7 +50,8 @@ class CircleDetailPage extends ConsumerWidget {
                   case 'schedule':
                     _share(context, ShareText.schedule(circle, lang));
                   case 'csv':
-                    _share(context, ShareText.csv(circle, lang));
+                    requirePro(context, PaywallReason.export,
+                        () => _share(context, ShareText.csv(circle, lang)));
                   case 'draw':
                     _share(context, ShareText.draw(circle, lang));
                   case 'delete':
@@ -448,8 +450,10 @@ class _MembersTab extends ConsumerWidget {
         ),
         actions: [
           TextButton(
-              onPressed: () =>
-                  _share(context, ShareText.statement(c, m, lang)),
+              onPressed: () => requirePro(
+                  context,
+                  PaywallReason.export,
+                  () => _share(context, ShareText.statement(c, m, lang))),
               child: Text(context.tr('shareStatement'))),
           TextButton(
               onPressed: () => Navigator.pop(context, false),

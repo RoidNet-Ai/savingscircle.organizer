@@ -2,11 +2,23 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/config/iap_config.dart';
+import '../../core/iap/paywall_gate.dart';
+import '../../core/iap/pro_service.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/circle.dart';
 import '../../core/money.dart';
 import '../../core/store/app_store.dart';
 import '../circles/circle_widgets.dart';
+
+/// Opens the editor. A free user with one circle sees the paywall first.
+Future<void> _newCircle(BuildContext context, int count) async {
+  if (count >= IAPConfig.freeCircleLimit && ProService.limited) {
+    final ok = await openPaywall(context, PaywallReason.circles);
+    if (!ok || !context.mounted) return;
+  }
+  context.push('/circle/new');
+}
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
@@ -33,7 +45,7 @@ class HomePage extends ConsumerWidget {
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => context.push('/circle/new'),
+        onPressed: () => _newCircle(context, app.circles.length),
         icon: const Icon(Icons.add_rounded),
         label: Text(context.tr('newCircle')),
       ),
