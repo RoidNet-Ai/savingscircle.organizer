@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 
+import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:flutter/widgets.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
@@ -25,6 +27,12 @@ class AdService {
   static DateTime? _lastFullScreenClosed;
   static DateTime? _pausedAt;
 
+  /// True when the user denied tracking (iOS) so ads must be non-personalized.
+  static bool _nonPersonalized = false;
+
+  static AdRequest request() =>
+      AdRequest(nonPersonalizedAds: _nonPersonalized ? true : null);
+
   static final ValueNotifier<bool> ready = ValueNotifier<bool>(false);
 
   /// Consent first, then the SDK. Call once at startup (not awaited).
@@ -49,10 +57,28 @@ class AdService {
       );
       await done.future;
       if (await ConsentInformation.instance.canRequestAds()) {
+        await _askTracking();
         await _initSdk();
       }
     } catch (e) {
       debugPrint('Ads start skipped: $e');
+    }
+  }
+
+  /// iOS App Tracking Transparency prompt, before the ads SDK starts.
+  static Future<void> _askTracking() async {
+    if (!Platform.isIOS) return;
+    try {
+      var status = await AppTrackingTransparency.trackingAuthorizationStatus;
+      if (status == TrackingStatus.notDetermined) {
+        // The system prompt only shows while the app is active.
+        await Future<void>.delayed(const Duration(milliseconds: 500));
+        status = await AppTrackingTransparency.requestTrackingAuthorization();
+      }
+      _nonPersonalized = status != TrackingStatus.authorized;
+    } catch (e) {
+      _nonPersonalized = true;
+      debugPrint('Tracking prompt skipped: $e');
     }
   }
 
@@ -100,7 +126,7 @@ class AdService {
     _interstitialLoading = true;
     InterstitialAd.load(
       adUnitId: AdConfig.interstitialUnitId,
-      request: const AdRequest(),
+      request: request(),
       adLoadCallback: InterstitialAdLoadCallback(
         onAdLoaded: (ad) {
           _interstitial = ad;
@@ -150,7 +176,7 @@ class AdService {
     _appOpenLoading = true;
     AppOpenAd.load(
       adUnitId: AdConfig.appOpenUnitId,
-      request: const AdRequest(),
+      request: request(),
       adLoadCallback: AppOpenAdLoadCallback(
         onAdLoaded: (ad) {
           _appOpen = ad;

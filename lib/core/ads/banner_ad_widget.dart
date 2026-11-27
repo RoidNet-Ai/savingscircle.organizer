@@ -50,7 +50,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
     final ad = BannerAd(
       adUnitId: AdConfig.bannerUnitId,
       size: size,
-      request: const AdRequest(),
+      request: AdService.request(),
       listener: BannerAdListener(
         onAdLoaded: (a) {
           _delay = 2;
