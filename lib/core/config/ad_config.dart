@@ -1,24 +1,54 @@
-/// Ad slot placeholders for a future AdMob integration.
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+
+/// AdMob configuration. Release builds use the real ids, debug and profile
+/// builds use Google's official test ids so we never click our own ads.
 ///
-/// Ads are intentionally NOT wired: no SDK, no unit ids, nothing renders.
-/// `AdSlot` widgets in the UI read `adsEnabled` and collapse to zero size,
-/// so enabling ads later is a config change, not a layout change.
+/// Formats in use: adaptive banner (bottom of the main tabs), interstitial
+/// (after a circle is saved), app open (return from background).
 class AdConfig {
-  static const bool adsEnabled = false;
-
-  static const String admobAppIdAndroid = '';
-  static const String admobAppIdIos = '';
-
-  static const String bannerAndroid = '';
-  static const String interstitialAndroid = '';
-  static const String rewardedAndroid = '';
-  static const String appOpenAndroid = '';
-
-  static const String bannerIos = '';
-  static const String interstitialIos = '';
-  static const String rewardedIos = '';
-  static const String appOpenIos = '';
+  /// Off under `flutter test` so widget tests never touch platform channels.
+  static final bool adsEnabled =
+      !kIsWeb && (Platform.isAndroid || Platform.isIOS) &&
+          !Platform.environment.containsKey('FLUTTER_TEST');
 
   static const bool tagForChildDirectedTreatment = false;
-  static const String maxAdContentRating = 'G';
+  static const String maxAdContentRating = 'PG';
+
+  // Real ids (release builds only).
+  static const String _bannerAndroid = 'ca-app-pub-1953373847953177/8083215474';
+  static const String _interstitialAndroid =
+      'ca-app-pub-1953373847953177/3928348049';
+  static const String _appOpenAndroid = 'ca-app-pub-1953373847953177/5852958756';
+  static const String _bannerIos = 'ca-app-pub-1953373847953177/7645857237';
+  static const String _interstitialIos =
+      'ca-app-pub-1953373847953177/2509080629';
+  static const String _appOpenIos = 'ca-app-pub-1953373847953177/2696312376';
+
+  // Google test ids.
+  static const String _testBannerAndroid =
+      'ca-app-pub-3940256099942544/9214589741';
+  static const String _testBannerIos = 'ca-app-pub-3940256099942544/2435281174';
+  static const String _testInterstitialAndroid =
+      'ca-app-pub-3940256099942544/1033173712';
+  static const String _testInterstitialIos =
+      'ca-app-pub-3940256099942544/4411468910';
+  static const String _testAppOpenAndroid =
+      'ca-app-pub-3940256099942544/9257395921';
+  static const String _testAppOpenIos = 'ca-app-pub-3940256099942544/5575463023';
+
+  static bool get _android => Platform.isAndroid;
+
+  static String get bannerUnitId => kReleaseMode
+      ? (_android ? _bannerAndroid : _bannerIos)
+      : (_android ? _testBannerAndroid : _testBannerIos);
+
+  static String get interstitialUnitId => kReleaseMode
+      ? (_android ? _interstitialAndroid : _interstitialIos)
+      : (_android ? _testInterstitialAndroid : _testInterstitialIos);
+
+  static String get appOpenUnitId => kReleaseMode
+      ? (_android ? _appOpenAndroid : _appOpenIos)
+      : (_android ? _testAppOpenAndroid : _testAppOpenIos);
 }

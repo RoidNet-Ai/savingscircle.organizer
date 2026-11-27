@@ -32,6 +32,8 @@ android {
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
+        // Google test app id for debug/profile; release overrides below.
+        manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
         targetSdk = 36
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
@@ -54,6 +56,7 @@ android {
 
     buildTypes {
         release {
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-1953373847953177~3759177646"
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(

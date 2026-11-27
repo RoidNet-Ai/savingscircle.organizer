@@ -6,6 +6,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/ads/ad_service.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/money.dart';
@@ -241,6 +242,16 @@ class SettingsPage extends ConsumerWidget {
               leading: const Icon(Icons.privacy_tip_outlined),
               title: Text(context.tr('privacyPolicy')),
               onTap: () => _open(AppConfig.privacyPolicyUrl),
+            ),
+            FutureBuilder<bool>(
+              future: AdService.privacyOptionsRequired(),
+              builder: (context, snap) => snap.data == true
+                  ? ListTile(
+                      leading: const Icon(Icons.tune_rounded),
+                      title: Text(context.tr('adPrivacyOptions')),
+                      onTap: AdService.showPrivacyOptions,
+                    )
+                  : const SizedBox.shrink(),
             ),
             ListTile(
               leading: const Icon(Icons.description_outlined),

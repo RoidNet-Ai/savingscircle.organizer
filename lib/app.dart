@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/ads/banner_ad_widget.dart';
 import 'core/l10n/strings.dart';
 import 'core/store/app_store.dart';
 import 'core/theme/app_theme.dart';
@@ -123,7 +124,11 @@ class _ShellState extends ConsumerState<_Shell> {
       },
       child: Scaffold(
         body: shell,
-        bottomNavigationBar: NavigationBar(
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const BannerAdWidget(),
+            NavigationBar(
           selectedIndex: shell.currentIndex,
           onDestinationSelected: (i) => shell.goBranch(
             i,
@@ -145,6 +150,8 @@ class _ShellState extends ConsumerState<_Shell> {
               selectedIcon: const Icon(Icons.settings_rounded),
               label: context.tr('tabSettings'),
             ),
+          ],
+        ),
           ],
         ),
       ),

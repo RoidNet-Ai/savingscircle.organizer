@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
+import 'core/ads/ad_service.dart';
 import 'core/reminders.dart';
 import 'core/store/app_store.dart';
 
@@ -29,6 +30,9 @@ Future<void> main() async {
 
   // Re-arm reminders on launch (the system clears them on reboot).
   if (initial.remindersOn) Reminders.sync(initial);
+
+  // Consent, then ads. Not awaited so the first frame is never delayed.
+  AdService.start();
 
   runApp(ProviderScope(
     overrides: [initialStateProvider.overrideWithValue(initial)],
