@@ -72,7 +72,7 @@ class AdService {
       var status = await AppTrackingTransparency.trackingAuthorizationStatus;
       if (status == TrackingStatus.notDetermined) {
         // The system prompt only shows while the app is active.
-        await Future<void>.delayed(const Duration(milliseconds: 500));
+        await Future<void>.delayed(const Duration(milliseconds: 1500));
         status = await AppTrackingTransparency.requestTrackingAuthorization();
       }
       _nonPersonalized = status != TrackingStatus.authorized;
