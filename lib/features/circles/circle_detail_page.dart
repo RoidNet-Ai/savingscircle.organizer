@@ -48,6 +48,10 @@ class CircleDetailPage extends ConsumerWidget {
                     context.push('/circle/${circle.id}/edit');
                   case 'schedule':
                     _share(context, ShareText.schedule(circle, lang));
+                  case 'csv':
+                    _share(context, ShareText.csv(circle, lang));
+                  case 'draw':
+                    _share(context, ShareText.draw(circle, lang));
                   case 'delete':
                     final ok = await _confirmDelete(context);
                     if (ok && context.mounted) {
@@ -62,6 +66,11 @@ class CircleDetailPage extends ConsumerWidget {
                 PopupMenuItem(
                     value: 'schedule',
                     child: Text(context.tr('shareSchedule'))),
+                PopupMenuItem(
+                    value: 'csv', child: Text(context.tr('exportCsv'))),
+                if (circle.drawSeed != 0)
+                  PopupMenuItem(
+                      value: 'draw', child: Text(context.tr('shareDraw'))),
                 PopupMenuItem(
                     value: 'delete', child: Text(context.tr('delete'))),
               ],
@@ -409,6 +418,8 @@ class _MembersTab extends ConsumerWidget {
       BuildContext context, WidgetRef ref, Circle c, Member m) async {
     final name = TextEditingController(text: m.name);
     final phone = TextEditingController(text: m.phone);
+    final note = TextEditingController(text: m.payoutNote);
+    final lang = Localizations.localeOf(context).languageCode;
     final saved = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -427,9 +438,19 @@ class _MembersTab extends ConsumerWidget {
               decoration:
                   InputDecoration(hintText: context.tr('memberPhone')),
             ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: note,
+              maxLines: 2,
+              decoration: InputDecoration(hintText: context.tr('memberNote')),
+            ),
           ],
         ),
         actions: [
+          TextButton(
+              onPressed: () =>
+                  _share(context, ShareText.statement(c, m, lang)),
+              child: Text(context.tr('shareStatement'))),
           TextButton(
               onPressed: () => Navigator.pop(context, false),
               child: Text(context.tr('cancel'))),
@@ -442,10 +463,12 @@ class _MembersTab extends ConsumerWidget {
     if (saved == true && name.text.trim().isNotEmpty) {
       ref
           .read(appProvider.notifier)
-          .renameMember(c.id, m.id, name.text.trim(), phone.text.trim());
+          .renameMember(c.id, m.id, name.text.trim(), phone.text.trim(),
+              payoutNote: note.text.trim());
     }
     name.dispose();
     phone.dispose();
+    note.dispose();
   }
 }
 

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../models/circle.dart';
+import '../reminders.dart';
 
 /// Root application state: everything the app stores, in one JSON document.
 class AppState {
@@ -16,6 +17,7 @@ class AppState {
     this.themeCode = 'system',
     this.accentColor = 0xFF00796B,
     this.defaultCurrency = 'USD',
+    this.remindersOn = false,
   });
 
   final List<Circle> circles;
@@ -23,6 +25,7 @@ class AppState {
   final String themeCode;
   final int accentColor;
   final String defaultCurrency;
+  final bool remindersOn;
 
   AppState copyWith({
     List<Circle>? circles,
@@ -30,6 +33,7 @@ class AppState {
     String? themeCode,
     int? accentColor,
     String? defaultCurrency,
+    bool? remindersOn,
   }) =>
       AppState(
         circles: circles ?? this.circles,
@@ -37,6 +41,7 @@ class AppState {
         themeCode: themeCode ?? this.themeCode,
         accentColor: accentColor ?? this.accentColor,
         defaultCurrency: defaultCurrency ?? this.defaultCurrency,
+        remindersOn: remindersOn ?? this.remindersOn,
       );
 
   Circle? circleById(String id) {
@@ -53,6 +58,7 @@ class AppState {
         'theme': themeCode,
         'accent': accentColor,
         'currency': defaultCurrency,
+        'reminders': remindersOn,
       };
 
   factory AppState.fromJson(Map<String, dynamic> j) => AppState(
@@ -63,6 +69,7 @@ class AppState {
         themeCode: (j['theme'] as String?) ?? 'system',
         accentColor: (j['accent'] as int?) ?? 0xFF00796B,
         defaultCurrency: (j['currency'] as String?) ?? 'USD',
+        remindersOn: (j['reminders'] as bool?) ?? false,
       );
 }
 
@@ -106,8 +113,16 @@ class AppController extends Notifier<AppState> {
   }
 
   void _set(AppState s) {
+    final previous = state;
     state = s;
     _persist(s);
+    final relevant = s.circles != previous.circles ||
+        s.remindersOn != previous.remindersOn ||
+        s.localeCode != previous.localeCode;
+    // Only touch the notification plugin when reminders are (or just were) on.
+    if (relevant && (s.remindersOn || previous.remindersOn)) {
+      Reminders.sync(s);
+    }
   }
 
   String newId() =>
@@ -119,13 +134,20 @@ class AppController extends Notifier<AppState> {
   void setTheme(String code) => _set(state.copyWith(themeCode: code));
   void setAccent(int value) => _set(state.copyWith(accentColor: value));
   void setCurrency(String code) => _set(state.copyWith(defaultCurrency: code));
+  void setReminders(bool on) => _set(state.copyWith(remindersOn: on));
 
   // ── Circles ──
   /// Saves a circle; assigns ids to the circle and to any new member.
   Circle saveCircle(Circle circle) {
     final members = [
       for (final m in circle.members)
-        m.id.isEmpty ? Member(id: newId(), name: m.name, phone: m.phone) : m,
+        m.id.isEmpty
+            ? Member(
+                id: newId(),
+                name: m.name,
+                phone: m.phone,
+                payoutNote: m.payoutNote)
+            : m,
     ];
     final saved =
         circle.copyWith(id: circle.id.isEmpty ? newId() : circle.id, members: members);
@@ -171,11 +193,15 @@ class AppController extends Notifier<AppState> {
       });
 
   /// Random draw of the payout order (only before any activity).
-  void shuffleOrder(String circleId, {Random? random}) =>
-      _update(circleId, (c) {
+  void shuffleOrder(String circleId, {int? seed}) => _update(circleId, (c) {
         if (c.hasActivity) return c;
-        final list = [...c.members]..shuffle(random);
-        return c.copyWith(members: list);
+        final used = seed ?? (Random().nextInt(2147483646) + 1);
+        final list = [...c.members]..shuffle(Random(used));
+        return c.copyWith(
+          members: list,
+          drawSeed: used,
+          drawnAt: DateTime.now().toIso8601String(),
+        );
       });
 
   /// [newIndex] is the position after the item was removed (onReorderItem).
@@ -187,10 +213,18 @@ class AppController extends Notifier<AppState> {
         return c.copyWith(members: list);
       });
 
-  void renameMember(String circleId, String memberId, String name, String phone) =>
+  void renameMember(
+    String circleId,
+    String memberId,
+    String name,
+    String phone, {
+    String? payoutNote,
+  }) =>
       _update(circleId, (c) => c.copyWith(members: [
             for (final m in c.members)
-              m.id == memberId ? m.copyWith(name: name, phone: phone) : m,
+              m.id == memberId
+                  ? m.copyWith(name: name, phone: phone, payoutNote: payoutNote)
+                  : m,
           ]));
 
   /// Replaces all data from a backup JSON string. Returns false if invalid.

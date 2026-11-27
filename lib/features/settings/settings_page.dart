@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/money.dart';
+import '../../core/reminders.dart';
 import '../circles/circle_editor_page.dart' show kCircleColors;
 import '../../core/store/app_store.dart';
 
@@ -138,6 +139,16 @@ class SettingsPage extends ConsumerWidget {
                     ),
                   ),
                 );
+              },
+            ),
+            SwitchListTile(
+              secondary: const Icon(Icons.notifications_active_outlined),
+              title: Text(context.tr('remindersTitle')),
+              subtitle: Text(context.tr('remindersSub')),
+              value: app.remindersOn,
+              onChanged: (on) async {
+                if (on && !await Reminders.requestPermission()) return;
+                ctrl.setReminders(on);
               },
             ),
             ListTile(

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
+import 'core/reminders.dart';
 import 'core/store/app_store.dart';
 
 Future<void> main() async {
@@ -25,6 +26,9 @@ Future<void> main() async {
   } catch (e) {
     debugPrint('Review prompt skipped: $e');
   }
+
+  // Re-arm reminders on launch (the system clears them on reboot).
+  if (initial.remindersOn) Reminders.sync(initial);
 
   runApp(ProviderScope(
     overrides: [initialStateProvider.overrideWithValue(initial)],

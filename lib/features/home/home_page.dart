@@ -48,6 +48,7 @@ class HomePage extends ConsumerWidget {
                     owed: owed,
                     lang: lang,
                   ),
+                  _LateCard(circles: active, today: today),
                   const SizedBox(height: 16),
                   for (final c in active) ...[
                     _CircleCard(circle: c, today: today, lang: lang),
@@ -119,6 +120,57 @@ class _SummaryCard extends StatelessWidget {
               style: theme.textTheme.bodyMedium
                   ?.copyWith(color: scheme.onPrimary)),
         ],
+      ),
+    );
+  }
+}
+
+/// Overdue contributions across active circles, for the organizer.
+class _LateCard extends StatelessWidget {
+  const _LateCard({required this.circles, required this.today});
+
+  final List<Circle> circles;
+  final DateTime today;
+
+  @override
+  Widget build(BuildContext context) {
+    final lines = <String>[];
+    for (final c in circles) {
+      final late = c.lateEntries(today);
+      if (late.isEmpty) continue;
+      final names = {for (final e in late) e.member.name}.join(', ');
+      lines.add(context.tr('lateLine', {'circle': c.name, 'names': names}));
+    }
+    if (lines.isEmpty) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: scheme.errorContainer,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(children: [
+              Icon(Icons.warning_amber_rounded,
+                  color: scheme.onErrorContainer, size: 20),
+              const SizedBox(width: 8),
+              Text(context.tr('lateTitle'),
+                  style: theme.textTheme.titleSmall?.copyWith(
+                      color: scheme.onErrorContainer,
+                      fontWeight: FontWeight.w800)),
+            ]),
+            const SizedBox(height: 6),
+            for (final l in lines.take(4))
+              Text(l,
+                  style: theme.textTheme.bodyMedium
+                      ?.copyWith(color: scheme.onErrorContainer)),
+          ],
+        ),
       ),
     );
   }

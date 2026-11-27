@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:savings_circle/core/models/circle.dart';
 import 'package:savings_circle/core/money.dart';
+import 'package:savings_circle/core/reminders.dart';
 import 'package:savings_circle/core/share_text.dart';
 import 'package:savings_circle/core/store/app_store.dart';
 import 'package:savings_circle/features/circles/circle_editor_page.dart';
@@ -123,8 +124,10 @@ void main() {
       ctrl.reorder('c3', 0, 3);
       expect(c.read(appProvider).circleById('c3')!.members.first.id,
           isNot(before));
-      ctrl.shuffleOrder('c3', random: Random(1));
-      expect(c.read(appProvider).circleById('c3')!.members.length, 5);
+      ctrl.shuffleOrder('c3', seed: 7);
+      final drawn = c.read(appProvider).circleById('c3')!;
+      expect(drawn.members.length, 5);
+      expect(drawn.drawSeed, 7);
       // c1 has payments: locked.
       final locked = c.read(appProvider).circleById('c1')!.members.first.id;
       ctrl.reorder('c1', 0, 4);
@@ -201,6 +204,49 @@ void main() {
       expect(reminder, contains('Yusuf'));
       expect(reminder, isNot(contains('Ahmed')));
       expect(ShareText.schedule(c, 'en'), contains('1. Ahmed'));
+    });
+  });
+
+  group('late payments, exports and reminders', () {
+    test('lateEntries lists unpaid members of past-due rounds only', () {
+      final circle = Circle(
+        id: 'x',
+        name: 'X',
+        amount: 10,
+        startDate: '2026-01-01',
+        members: const [
+          Member(id: 'a', name: 'A'),
+          Member(id: 'b', name: 'B'),
+        ],
+        paid: {'0|a'},
+      );
+      final late = circle.lateEntries(DateTime(2026, 1, 20));
+      expect(late.length, 1);
+      expect(late.first.member.id, 'b');
+      expect(circle.lateEntries(DateTime(2025, 12, 31)), isEmpty);
+    });
+
+    test('csv has a header and one row per member per round', () {
+      final circle = seedState().circles.first;
+      final rows = ShareText.csv(circle, 'en').split('\n');
+      expect(rows.length, 1 + circle.rounds * circle.members.length);
+    });
+
+    test('draw text carries the seed', () {
+      final circle = seedState().circles.first.copyWith(drawSeed: 42);
+      expect(ShareText.draw(circle, 'en'), contains('#42'));
+    });
+
+    test('reminder plan skips the past and finished circles', () {
+      final circle = seedState().circles.first;
+      final plan = Reminders.plan(circle, DateTime(2000), 'en');
+      expect(plan.isNotEmpty, isTrue);
+      expect(Reminders.plan(circle, DateTime(2100), 'en'), isEmpty);
+    });
+
+    test('member payout note survives a JSON round trip', () {
+      const m = Member(id: 'a', name: 'A', payoutNote: 'bank');
+      expect(Member.fromJson(m.toJson()).payoutNote, 'bank');
     });
   });
 }

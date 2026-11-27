@@ -16,22 +16,43 @@ DateTime parseDateKey(String key) {
 }
 
 class Member {
-  const Member({required this.id, required this.name, this.phone = ''});
+  const Member({
+    required this.id,
+    required this.name,
+    this.phone = '',
+    this.payoutNote = '',
+  });
 
   final String id;
   final String name;
   final String phone;
 
-  Member copyWith({String? name, String? phone}) =>
-      Member(id: id, name: name ?? this.name, phone: phone ?? this.phone);
+  /// Private note, e.g. how this member wants to receive the pot.
+  final String payoutNote;
 
-  Map<String, dynamic> toJson() => {'id': id, 'name': name, 'phone': phone};
+  Member copyWith({String? name, String? phone, String? payoutNote}) => Member(
+        id: id,
+        name: name ?? this.name,
+        phone: phone ?? this.phone,
+        payoutNote: payoutNote ?? this.payoutNote,
+      );
+
+  Map<String, dynamic> toJson() =>
+      {'id': id, 'name': name, 'phone': phone, 'payoutNote': payoutNote};
 
   factory Member.fromJson(Map<String, dynamic> j) => Member(
         id: (j['id'] as String?) ?? '',
         name: (j['name'] as String?) ?? '',
         phone: (j['phone'] as String?) ?? '',
+        payoutNote: (j['payoutNote'] as String?) ?? '',
       );
+}
+
+/// A contribution that is overdue: [member] has not paid [round].
+class LateEntry {
+  const LateEntry(this.round, this.member);
+  final int round;
+  final Member member;
 }
 
 /// One savings circle (jamiya / ROSCA): every member pays [amount] each
@@ -49,6 +70,8 @@ class Circle {
     this.payouts = const {},
     this.note = '',
     this.colorValue = 0xFF00796B,
+    this.drawSeed = 0,
+    this.drawnAt = '',
   });
 
   final String id;
@@ -71,6 +94,13 @@ class Circle {
   final String note;
   final int colorValue;
 
+  /// Seed of the last random draw (0 = order was never drawn). Anyone can
+  /// replay the draw from the seed, so it works as a fairness record.
+  final int drawSeed;
+
+  /// ISO date-time of the last random draw, empty when never drawn.
+  final String drawnAt;
+
   int get rounds => members.length;
   double get pot => amount * members.length;
   bool get hasActivity => paid.isNotEmpty || payouts.isNotEmpty;
@@ -87,6 +117,8 @@ class Circle {
     String? note,
     int? colorValue,
     String? id,
+    int? drawSeed,
+    String? drawnAt,
   }) =>
       Circle(
         id: id ?? this.id,
@@ -100,6 +132,8 @@ class Circle {
         payouts: payouts ?? this.payouts,
         note: note ?? this.note,
         colorValue: colorValue ?? this.colorValue,
+        drawSeed: drawSeed ?? this.drawSeed,
+        drawnAt: drawnAt ?? this.drawnAt,
       );
 
   /// Due date of [round] (0-based). Monthly rounds clamp to month length.
@@ -158,6 +192,19 @@ class Circle {
   double totalPaidBy(String memberId) =>
       paid.where((k) => k.endsWith('|$memberId')).length * amount;
 
+  /// Contributions that are past their due date and still unpaid, oldest
+  /// round first. Rounds already handed over count too.
+  List<LateEntry> lateEntries(DateTime today) {
+    final out = <LateEntry>[];
+    for (var r = 0; r < rounds; r++) {
+      if (daysUntil(r, today) >= 0) break;
+      for (final m in unpaid(r)) {
+        out.add(LateEntry(r, m));
+      }
+    }
+    return out;
+  }
+
   /// Days from [today] until [round] is due (negative when late).
   int daysUntil(int round, DateTime today) {
     final t = DateTime(today.year, today.month, today.day);
@@ -176,6 +223,8 @@ class Circle {
         'payouts': payouts.toList()..sort(),
         'note': note,
         'color': colorValue,
+        'drawSeed': drawSeed,
+        'drawnAt': drawnAt,
       };
 
   factory Circle.fromJson(Map<String, dynamic> j) => Circle(
@@ -194,5 +243,7 @@ class Circle {
             .toSet(),
         note: (j['note'] as String?) ?? '',
         colorValue: (j['color'] as int?) ?? 0xFF00796B,
+        drawSeed: (j['drawSeed'] as num?)?.toInt() ?? 0,
+        drawnAt: (j['drawnAt'] as String?) ?? '',
       );
 }
