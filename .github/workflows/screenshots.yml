@@ -1,0 +1,23 @@
+name: Generate store screenshots
+
+on:
+  workflow_dispatch:
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Generate golden screenshots (EN + AR)
+        env:
+          GENERATE_SCREENSHOTS: '1'
+        run: flutter test test/screenshots_test.dart --update-goldens
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-screenshots
+          path: test/goldens/*.png

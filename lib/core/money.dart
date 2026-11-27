@@ -1,0 +1,101 @@
+import 'package:intl/intl.dart';
+
+/// Currency metadata: ISO code, symbol and localized display name.
+class CurrencyInfo {
+  const CurrencyInfo(this.code, this.symbol, this.nameEn, this.nameAr,
+      {this.decimals = 2});
+
+  final String code;
+  final String symbol;
+  final String nameEn;
+  final String nameAr;
+  final int decimals;
+
+  String name(String languageCode) => languageCode == 'ar' ? nameAr : nameEn;
+}
+
+/// Broad currency list so any business can invoice in its own currency.
+const List<CurrencyInfo> kCurrencies = [
+  CurrencyInfo('USD', r'$', 'US Dollar', 'دولار أمريكي'),
+  CurrencyInfo('EUR', '€', 'Euro', 'يورو'),
+  CurrencyInfo('GBP', '£', 'British Pound', 'جنيه إسترليني'),
+  CurrencyInfo('SAR', 'ر.س', 'Saudi Riyal', 'ريال سعودي'),
+  CurrencyInfo('AED', 'د.إ', 'UAE Dirham', 'درهم إماراتي'),
+  CurrencyInfo('EGP', 'ج.م', 'Egyptian Pound', 'جنيه مصري'),
+  CurrencyInfo('TRY', '₺', 'Turkish Lira', 'ليرة تركية'),
+  CurrencyInfo('SYP', 'ل.س', 'Syrian Pound', 'ليرة سورية'),
+  CurrencyInfo('JOD', 'د.أ', 'Jordanian Dinar', 'دينار أردني', decimals: 3),
+  CurrencyInfo('KWD', 'د.ك', 'Kuwaiti Dinar', 'دينار كويتي', decimals: 3),
+  CurrencyInfo('QAR', 'ر.ق', 'Qatari Riyal', 'ريال قطري'),
+  CurrencyInfo('BHD', 'د.ب', 'Bahraini Dinar', 'دينار بحريني', decimals: 3),
+  CurrencyInfo('OMR', 'ر.ع', 'Omani Rial', 'ريال عماني', decimals: 3),
+  CurrencyInfo('IQD', 'ع.د', 'Iraqi Dinar', 'دينار عراقي', decimals: 0),
+  CurrencyInfo('LBP', 'ل.ل', 'Lebanese Pound', 'ليرة لبنانية', decimals: 0),
+  CurrencyInfo('MAD', 'د.م', 'Moroccan Dirham', 'درهم مغربي'),
+  CurrencyInfo('DZD', 'د.ج', 'Algerian Dinar', 'دينار جزائري'),
+  CurrencyInfo('TND', 'د.ت', 'Tunisian Dinar', 'دينار تونسي', decimals: 3),
+  CurrencyInfo('LYD', 'د.ل', 'Libyan Dinar', 'دينار ليبي', decimals: 3),
+  CurrencyInfo('SDG', 'ج.س', 'Sudanese Pound', 'جنيه سوداني'),
+  CurrencyInfo('YER', 'ر.ي', 'Yemeni Rial', 'ريال يمني', decimals: 0),
+  CurrencyInfo('CAD', r'C$', 'Canadian Dollar', 'دولار كندي'),
+  CurrencyInfo('AUD', r'A$', 'Australian Dollar', 'دولار أسترالي'),
+  CurrencyInfo('CHF', 'CHF', 'Swiss Franc', 'فرنك سويسري'),
+  CurrencyInfo('CNY', '¥', 'Chinese Yuan', 'يوان صيني'),
+  CurrencyInfo('JPY', '¥', 'Japanese Yen', 'ين ياباني', decimals: 0),
+  CurrencyInfo('INR', '₹', 'Indian Rupee', 'روبية هندية'),
+  CurrencyInfo('PKR', '₨', 'Pakistani Rupee', 'روبية باكستانية', decimals: 0),
+  CurrencyInfo('RUB', '₽', 'Russian Ruble', 'روبل روسي'),
+  CurrencyInfo('SEK', 'kr', 'Swedish Krona', 'كرونة سويدية'),
+  CurrencyInfo('NOK', 'kr', 'Norwegian Krone', 'كرونة نرويجية'),
+  CurrencyInfo('DKK', 'kr', 'Danish Krone', 'كرونة دنماركية'),
+  CurrencyInfo('PLN', 'zł', 'Polish Zloty', 'زلوتي بولندي'),
+  CurrencyInfo('BRL', r'R$', 'Brazilian Real', 'ريال برازيلي'),
+  CurrencyInfo('MXN', r'M$', 'Mexican Peso', 'بيزو مكسيكي'),
+  CurrencyInfo('ZAR', 'R', 'South African Rand', 'راند جنوب أفريقيا'),
+  CurrencyInfo('NGN', '₦', 'Nigerian Naira', 'نايرا نيجيرية'),
+  CurrencyInfo('KES', 'KSh', 'Kenyan Shilling', 'شلن كيني'),
+  CurrencyInfo('USDT', 'USDT', 'Tether (crypto)', 'تيثر (عملة رقمية)'),
+];
+
+CurrencyInfo currencyInfo(String code) => kCurrencies.firstWhere(
+      (c) => c.code == code,
+      orElse: () => CurrencyInfo(code, code, code, code),
+    );
+
+/// Formats [amount] in [currencyCode] for [languageCode], e.g. `$1,250.00`
+/// or `١٬٢٥٠٫٠٠ ر.س` depending on locale digits settings.
+String formatMoney(double amount, String currencyCode, String languageCode) {
+  final info = currencyInfo(currencyCode);
+  final locale = languageCode == 'ar' ? 'ar' : 'en';
+  final number = NumberFormat('#,##0.00', locale);
+  final formatted = info.decimals == 2
+      ? number.format(amount)
+      : NumberFormat('#,##0.${'0' * info.decimals}', locale).format(amount);
+  if (languageCode == 'ar') return '$formatted\u00A0${info.symbol}';
+  final ascii = info.symbol.codeUnits.every((u) => u < 128);
+  return ascii ? '${info.symbol}$formatted' : '${info.code} $formatted';
+}
+
+/// Compact money format without decimals when the value is whole.
+String formatMoneyCompact(double amount, String currencyCode, String languageCode) {
+  final info = currencyInfo(currencyCode);
+  final locale = languageCode == 'ar' ? 'ar' : 'en';
+  final hasFraction = amount != amount.roundToDouble();
+  final pattern = info.decimals == 0 || !hasFraction ? '#,##0' : '#,##0.00';
+  final formatted = NumberFormat(pattern, locale).format(amount);
+  if (languageCode == 'ar') return '$formatted\u00A0${info.symbol}';
+  final ascii = info.symbol.codeUnits.every((u) => u < 128);
+  return ascii ? '${info.symbol}$formatted' : '${info.code} $formatted';
+}
+
+/// Formats an ISO date key (yyyy-MM-dd) as a readable local date.
+String formatDate(String key, String languageCode) {
+  if (key.isEmpty) return '';
+  try {
+    final p = key.split('-').map(int.parse).toList();
+    final d = DateTime(p[0], p[1], p[2]);
+    return DateFormat.yMMMd(languageCode == 'ar' ? 'ar' : 'en').format(d);
+  } catch (_) {
+    return key;
+  }
+}
