@@ -7,6 +7,7 @@ on:
       - '**.md'
       - 'docs/**'
       - 'store/**'
+      - 'fastlane/**'
       - '.github/workflows/screenshots.yml'
       - 'test/screenshots_test.dart'
   workflow_dispatch:
