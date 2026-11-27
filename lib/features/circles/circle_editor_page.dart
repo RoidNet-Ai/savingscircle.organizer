@@ -39,7 +39,7 @@ const List<int> kCircleColors = [
   0xFF1565C0,
   0xFF6A1B9A,
   0xFFC62828,
-  0xFFEF6C00,
+  0xFFE65100,
   0xFF2E7D32,
   0xFF37474F,
   0xFFAD1457,

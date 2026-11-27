@@ -3,7 +3,32 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/circle.dart';
 
-/// Small colored pill used for round and due-date status.
+/// WCAG contrast ratio between two opaque colors (1 to 21).
+double contrastRatio(Color a, Color b) {
+  final la = a.computeLuminance();
+  final lb = b.computeLuminance();
+  final hi = la > lb ? la : lb;
+  final lo = la > lb ? lb : la;
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+/// Returns [fg] shifted in lightness until it reaches [minRatio] against
+/// [bg]. Darkens on light backgrounds and lightens on dark ones.
+Color readableOn(Color fg, Color bg, {double minRatio = 4.8}) {
+  if (contrastRatio(fg, bg) >= minRatio) return fg;
+  final hsl = HSLColor.fromColor(fg);
+  final darken = bg.computeLuminance() > 0.4;
+  var l = hsl.lightness;
+  for (var i = 0; i < 40; i++) {
+    l = darken ? l - 0.025 : l + 0.025;
+    final c = hsl.withLightness(l.clamp(0.0, 1.0)).toColor();
+    if (contrastRatio(c, bg) >= minRatio || l <= 0 || l >= 1) return c;
+  }
+  return darken ? const Color(0xFF000000) : const Color(0xFFFFFFFF);
+}
+
+/// Small colored pill used for round and due-date status. The text color is
+/// adjusted so it always meets WCAG AA against its own tinted fill.
 class StatusPill extends StatelessWidget {
   const StatusPill({super.key, required this.text, required this.color});
 
@@ -12,10 +37,14 @@ class StatusPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final fill = Color.alphaBlend(
+        color.withValues(alpha: 0.16), scheme.surfaceContainerLow);
+    final textColor = readableOn(color, fill, minRatio: 5);
     return Container(
       padding: const EdgeInsetsDirectional.fromSTEB(10, 4, 10, 4),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.14),
+        color: fill,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
@@ -23,7 +52,7 @@ class StatusPill extends StatelessWidget {
         style: Theme.of(context)
             .textTheme
             .labelMedium
-            ?.copyWith(color: color, fontWeight: FontWeight.w700),
+            ?.copyWith(color: textColor, fontWeight: FontWeight.w800),
       ),
     );
   }
@@ -43,7 +72,7 @@ Widget duePill(BuildContext context, Circle circle, int round, DateTime today) {
   }
   return StatusPill(
     text: context.tr('dueInDays', {'n': '$days'}),
-    color: days <= 3 ? const Color(0xFFEF6C00) : scheme.primary,
+    color: days <= 3 ? const Color(0xFFE65100) : scheme.primary,
   );
 }
 

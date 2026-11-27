@@ -93,7 +93,12 @@ class _SummaryCard extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [scheme.primary, scheme.primary.withValues(alpha: 0.78)],
+          colors: [
+            scheme.primary,
+            scheme.brightness == Brightness.light
+                ? Color.lerp(scheme.primary, Colors.black, 0.22)!
+                : scheme.primary,
+          ],
           begin: AlignmentDirectional.topStart,
           end: AlignmentDirectional.bottomEnd,
         ),
@@ -104,7 +109,7 @@ class _SummaryCard extends StatelessWidget {
         children: [
           Text(context.tr('toCollectNow'),
               style: theme.textTheme.labelLarge
-                  ?.copyWith(color: scheme.onPrimary.withValues(alpha: 0.85))),
+                  ?.copyWith(color: scheme.onPrimary)),
           const SizedBox(height: 6),
           Text(owedText,
               style: theme.textTheme.headlineSmall?.copyWith(
@@ -112,7 +117,7 @@ class _SummaryCard extends StatelessWidget {
           const SizedBox(height: 10),
           Text(context.tr('activeCircles', {'n': '$activeCount'}),
               style: theme.textTheme.bodyMedium
-                  ?.copyWith(color: scheme.onPrimary.withValues(alpha: 0.9))),
+                  ?.copyWith(color: scheme.onPrimary)),
         ],
       ),
     );

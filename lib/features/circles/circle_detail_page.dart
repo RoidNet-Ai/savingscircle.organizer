@@ -257,7 +257,8 @@ class _RoundCard extends ConsumerWidget {
           leading: CircleAvatar(
             backgroundColor:
                 paidOut ? const Color(0xFF2E7D32) : theme.colorScheme.primary,
-            foregroundColor: Colors.white,
+            foregroundColor:
+                paidOut ? Colors.white : theme.colorScheme.onPrimary,
             child: paidOut
                 ? const Icon(Icons.check_rounded)
                 : Text('${round + 1}'),

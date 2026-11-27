@@ -3,6 +3,10 @@ name: Generate store screenshots
 on:
   workflow_dispatch:
 
+concurrency:
+  group: screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   screenshots:
     runs-on: ubuntu-latest

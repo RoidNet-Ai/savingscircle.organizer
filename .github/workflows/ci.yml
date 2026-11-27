@@ -1,19 +1,27 @@
-name: CI (analyze, test, debug-signed build)
+name: CI (analyze + test)
 
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'store/**'
+      - '.github/workflows/screenshots.yml'
+      - 'test/screenshots_test.dart'
   workflow_dispatch:
 
+# One run per branch; a newer push cancels the older run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -21,9 +29,3 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
-      - run: flutter build apk --release --target-platform android-arm64
-      - uses: actions/upload-artifact@v4
-        with:
-          name: savings-circle-ci-apk
-          path: |
-            build/app/outputs/flutter-apk/app-release.apk

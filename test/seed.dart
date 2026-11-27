@@ -3,7 +3,7 @@ import 'package:savings_circle/core/store/app_store.dart';
 
 /// Realistic demo data used by widget tests and the screenshot generator.
 /// Dates are relative to today so statuses (due soon, paid out) look right.
-AppState seedState({bool arabic = false}) {
+AppState seedState({bool arabic = false, bool extra = false}) {
   final names = arabic
       ? ['أحمد', 'سارة', 'عمر', 'ليلى', 'خالد', 'نور', 'يوسف', 'هدى']
       : ['Ahmed', 'Sara', 'Omar', 'Layla', 'Khaled', 'Noor', 'Yusuf', 'Huda'];
@@ -66,8 +66,41 @@ AppState seedState({bool arabic = false}) {
     colorValue: 0xFF6A1B9A,
   );
 
+  final more = <Circle>[];
+  if (extra) {
+    // Two more circles so list and schedule screens look full in store
+    // screenshots. Kept out of the default seed so test totals stay simple.
+    more.addAll([
+      Circle(
+        id: 'c4',
+        name: arabic ? 'جمعية الجيران' : 'Neighbors circle',
+        amount: 500,
+        currency: 'SAR',
+        frequency: Frequency.monthly,
+        startDate: dateKey(DateTime(now.year, now.month - 1, now.day + 9)),
+        members: members('n', 7),
+        paid: {
+          for (final m in members('n', 7)) '0|${m.id}',
+          for (var i = 0; i < 2; i++) '1|n$i',
+        },
+        payouts: {0},
+        colorValue: 0xFFAD1457,
+      ),
+      Circle(
+        id: 'c5',
+        name: arabic ? 'جمعية العيد' : 'Eid savings',
+        amount: 300,
+        currency: 'AED',
+        frequency: Frequency.biweekly,
+        startDate: dateKey(now.add(const Duration(days: 3))),
+        members: members('e', 6),
+        colorValue: 0xFFE65100,
+      ),
+    ]);
+  }
+
   return AppState(
-    circles: [c1, c2, c3],
+    circles: [c1, c2, c3, ...more],
     localeCode: arabic ? 'ar' : 'en',
     defaultCurrency: 'SAR',
   );

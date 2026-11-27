@@ -55,14 +55,15 @@ void main() {
     Widget page, {
     required bool arabic,
   }) async {
-    tester.view.physicalSize = const Size(1080, 2280);
-    tester.view.devicePixelRatio = 2.0;
+    // Phone logical size 390x844 dp at 3x so UI text is large in store frames.
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          initialStateProvider.overrideWithValue(seedState(arabic: arabic)),
+          initialStateProvider.overrideWithValue(seedState(arabic: arabic, extra: true)),
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
@@ -70,7 +71,7 @@ void main() {
           supportedLocales: const [Locale('en'), Locale('ar')],
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           theme: appTheme(Brightness.light,
-              Color(seedState(arabic: arabic).accentColor),
+              Color(seedState(arabic: arabic, extra: true).accentColor),
               arabic: arabic),
           home: page,
         ),
