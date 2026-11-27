@@ -44,7 +44,7 @@ AppState seedState({bool arabic = false}) {
     amount: 250,
     currency: 'SAR',
     frequency: Frequency.weekly,
-    startDate: dateKey(now.subtract(const Duration(days: 10))),
+    startDate: dateKey(now.subtract(const Duration(days: 4))),
     members: work,
     paid: {
       for (final m in work) '0|${m.id}',
