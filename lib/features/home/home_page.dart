@@ -301,9 +301,17 @@ class _EmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(24, 32, 24, 96),
-      children: [
+    // Vertically centered on tall screens, still scrollable on short ones.
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(24, 32, 24, 96),
+        child: ConstrainedBox(
+          constraints:
+              BoxConstraints(minHeight: constraints.maxHeight - 128),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
         Center(
           child: Container(
             width: 112,
@@ -340,7 +348,10 @@ class _EmptyState extends StatelessWidget {
           icon: const Icon(Icons.lightbulb_outline_rounded),
           label: Text(context.tr('howItWorks')),
         ),
-      ],
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

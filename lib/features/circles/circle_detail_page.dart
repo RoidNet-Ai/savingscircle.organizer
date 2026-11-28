@@ -31,9 +31,30 @@ class CircleDetailPage extends ConsumerWidget {
     final circle = ref.watch(appProvider).circleById(circleId);
     final lang = Localizations.localeOf(context).languageCode;
     if (circle == null) {
+      final theme = Theme.of(context);
       return Scaffold(
         appBar: AppBar(),
-        body: Center(child: Text(context.tr('notFound'))),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(32),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.search_off_rounded,
+                    size: 64, color: theme.colorScheme.onSurfaceVariant),
+                const SizedBox(height: 16),
+                Text(context.tr('notFound'),
+                    style: theme.textTheme.titleMedium),
+                const SizedBox(height: 20),
+                FilledButton.icon(
+                  onPressed: () => context.go('/home'),
+                  icon: const Icon(Icons.arrow_back_rounded),
+                  label: Text(context.tr('back')),
+                ),
+              ],
+            ),
+          ),
+        ),
       );
     }
     return DefaultTabController(

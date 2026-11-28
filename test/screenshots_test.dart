@@ -68,6 +68,7 @@ void main() {
     required String lang,
     bool membersTab = false,
     double scroll = 0,
+    AppState? state,
   }) async {
     // Phone logical size 390x844 dp at 3x so UI text is large in store frames.
     tester.view.physicalSize = const Size(1170, 2532);
@@ -77,7 +78,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          initialStateProvider.overrideWithValue(seedState(lang: lang, extra: true)),
+          initialStateProvider.overrideWithValue(
+              state ?? seedState(lang: lang, extra: true)),
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
@@ -124,6 +126,14 @@ void main() {
               lang: lang, scroll: 650));
       testWidgets('schedule ${lang.toUpperCase()}',
           (t) => shot(t, 'schedule', const SchedulePage(), lang: lang));
+      testWidgets(
+          'home empty ${lang.toUpperCase()}',
+          (t) => shot(t, 'home_empty', const HomePage(),
+              lang: lang, state: const AppState()));
+      testWidgets(
+          'schedule empty ${lang.toUpperCase()}',
+          (t) => shot(t, 'schedule_empty', const SchedulePage(),
+              lang: lang, state: const AppState()));
       testWidgets('guide ${lang.toUpperCase()}',
           (t) => shot(t, 'guide', const GuidePage(), lang: lang));
       testWidgets('settings ${lang.toUpperCase()}',

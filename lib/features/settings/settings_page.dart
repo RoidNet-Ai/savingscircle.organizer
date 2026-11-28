@@ -180,7 +180,16 @@ class SettingsPage extends ConsumerWidget {
                   final ok = await openPaywall(context, PaywallReason.reminders);
                   if (!ok || !context.mounted) return;
                 }
-                if (!await Reminders.requestPermission()) return;
+                if (!await Reminders.requestPermission()) {
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context)
+                      ..clearSnackBars()
+                      ..showSnackBar(SnackBar(
+                          content:
+                              Text(context.tr('notificationsDenied'))));
+                  }
+                  return;
+                }
                 ctrl.setReminders(true);
               },
             ),

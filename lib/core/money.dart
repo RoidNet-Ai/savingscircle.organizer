@@ -62,7 +62,7 @@ String _withSymbol(String formatted, CurrencyInfo info, String languageCode) {
   return ascii ? '${info.symbol}$formatted' : '${info.code} $formatted';
 }
 
-/// Broad currency list so any business can invoice in its own currency.
+/// Broad currency list so any circle can collect in its own currency.
 const List<CurrencyInfo> kCurrencies = [
   CurrencyInfo('USD', r'$', 'US Dollar', 'دولار أمريكي'),
   CurrencyInfo('EUR', '€', 'Euro', 'يورو'),

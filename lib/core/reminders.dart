@@ -96,7 +96,10 @@ class Reminders {
         for (final p in plan(c, now, lang)) {
           await _plugin.zonedSchedule(
             id: p.id,
-            scheduledDate: tz.TZDateTime.from(p.at, tz.UTC),
+            // Preserve the absolute instant of the local wall time; reading
+            // the fields as UTC would shift the alarm by the zone offset.
+            scheduledDate: tz.TZDateTime.fromMillisecondsSinceEpoch(
+                tz.UTC, p.at.millisecondsSinceEpoch),
             notificationDetails: _details,
             androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
             title: title,

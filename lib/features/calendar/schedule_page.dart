@@ -36,6 +36,12 @@ class SchedulePage extends ConsumerWidget {
                       Text(context.tr('scheduleEmpty'),
                           textAlign: TextAlign.center,
                           style: theme.textTheme.titleMedium),
+                      const SizedBox(height: 20),
+                      FilledButton.icon(
+                        onPressed: () => context.push('/circle/new'),
+                        icon: const Icon(Icons.add_rounded),
+                        label: Text(context.tr('newCircle')),
+                      ),
                     ],
                   ),
                 ),
