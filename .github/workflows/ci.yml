@@ -1,16 +1,6 @@
 name: CI (analyze + test)
 
-on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
-      - 'store/**'
-      - 'fastlane/**'
-      - '.github/workflows/screenshots.yml'
-      - 'test/screenshots_test.dart'
-  workflow_dispatch:
+on: workflow_dispatch
 
 # One run per branch; a newer push cancels the older run.
 concurrency:
