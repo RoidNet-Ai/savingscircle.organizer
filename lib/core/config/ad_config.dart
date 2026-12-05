@@ -17,10 +17,10 @@ class AdConfig {
   static const String maxAdContentRating = 'PG';
 
   // Real ids (release builds only).
-  static const String _bannerAndroid = 'ca-app-pub-1953373847953177/8083215474';
+  static const String _bannerAndroid = 'ca-app-pub-1953373847953177/3684304453';
   static const String _interstitialAndroid =
-      'ca-app-pub-1953373847953177/3928348049';
-  static const String _appOpenAndroid = 'ca-app-pub-1953373847953177/5852958756';
+      'ca-app-pub-1953373847953177/2371222782';
+  static const String _appOpenAndroid = 'ca-app-pub-1953373847953177/1058141112';
   static const String _bannerIos = 'ca-app-pub-1953373847953177/7645857237';
   static const String _interstitialIos =
       'ca-app-pub-1953373847953177/2509080629';
