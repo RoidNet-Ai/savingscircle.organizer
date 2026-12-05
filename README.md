@@ -17,8 +17,9 @@ chit fund). Flutter, Android first, EN/AR with RTL.
   as plain text (WhatsApp friendly)
 - Quick-start templates, rules and notes, circle colors
 - Backup and restore as text, no account needed
-- Everything stays on the device. No ads and no payments wired yet
-  (`AdConfig` / `IAPConfig` are placeholders)
+- Everything stays on the device. Ads (banner, interstitial, app-open) are
+  wired through `AdConfig`; Pro upgrades (monthly, yearly, lifetime) through
+  `IAPConfig` remove all ads and lift the free circle/member limits
 
 ## CI
 
