@@ -30,11 +30,11 @@ La pestaña Calendario lista cada ronda con su fecha, quién recibe y el monto. 
 
 Usa la app en tu moneda: MXN, USD, COP, EUR, ARS y muchas más. Una tanda en Guadalajara, una natillera en Medellín o un pandero en Lima funcionan igual.
 
-🔒 Sencilla, privada y sin internet
+✅ Sencilla y funciona sin internet
 
 Es una app de registro: no guarda, cobra ni mueve dinero. Tus círculos, miembros y pagos se guardan en tu teléfono y el seguimiento funciona sin conexión. La app muestra anuncios y puedes cambiar tus opciones de privacidad en Ajustes. Guarda una copia de seguridad como texto y restáurala en un teléfono nuevo cuando quieras.
 
-✅ Sin cuenta y sin registro
+✅ Sin registro
 ✅ Español, inglés, árabe y francés
 ✅ Tema claro y oscuro con colores legibles y buen contraste
 ✅ Guía integrada que explica cómo funciona una tanda

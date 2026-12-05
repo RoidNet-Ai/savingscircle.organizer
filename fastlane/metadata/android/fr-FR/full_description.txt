@@ -30,11 +30,11 @@ L'onglet Calendrier liste chaque tour avec sa date, le bénéficiaire et le mont
 
 Utilisez l'application dans votre devise : EUR, USD, MAD, DZD, TND, CAD, CHF, GBP et bien d'autres. Une tontine à Paris, un djangui à Douala ou une cotisation à Casablanca fonctionnent de la même façon.
 
-🔒 Simple, privé et utilisable hors ligne
+✅ Simple et utilisable hors ligne
 
 C'est une application de suivi : elle ne détient, ne collecte et ne transfère aucun argent. Vos cercles, membres et paiements sont enregistrés sur votre téléphone, et le suivi fonctionne sans connexion. L'application affiche des publicités, et vous pouvez modifier vos choix de confidentialité dans les Réglages. Sauvegardez vos données sous forme de texte et restaurez-les sur un nouveau téléphone à tout moment.
 
-✅ Sans compte et sans inscription
+✅ Sans inscription
 ✅ Français, anglais, arabe et espagnol
 ✅ Thème clair et sombre, couleurs lisibles et contrastées
 ✅ Un guide intégré qui explique le fonctionnement d'une tontine
