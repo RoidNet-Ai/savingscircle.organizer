@@ -13,7 +13,8 @@ class AppConfig {
   static const String appStoreId = '';
 
   // Branding & contacts
-  static const String roidnetUrl = 'https://roidnet.com/';
+  static String get roidnetUrl =>
+      'https://roidnet.com/?utm_source=$packageSuffix';
   static const String supportEmail = 'info@roidnet.com';
   static const String developerName = 'RoidNet';
   static const String whatsappNumber = '+963933025098';
@@ -40,11 +41,11 @@ class AppConfig {
       _ =>
         'Hello, I am coming from ($appName) app and I want to inquire about custom app development services.',
     };
-    return 'https://wa.me/${whatsappNumber.replaceAll('+', '').replaceAll(' ', '')}?text=${Uri.encodeComponent(message)}';
+    return 'https://wa.me/${whatsappNumber.replaceAll('+', '').replaceAll(' ', '')}?text=${Uri.encodeComponent(message)}&utm_source=$packageSuffix';
   }
 
   static String get appStoreUrl =>
-      'https://apps.apple.com/app/id$appStoreId';
+      'https://apps.apple.com/app/id$appStoreId?utm_source=$packageSuffix';
   static String get playStoreUrl =>
-      'https://play.google.com/store/apps/details?id=$packageName';
+      'https://play.google.com/store/apps/details?id=$packageName&utm_source=$packageSuffix';
 }
