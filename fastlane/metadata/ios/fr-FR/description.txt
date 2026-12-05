@@ -1,0 +1,54 @@
+🔄 Tontine - Épargne de Groupe : gérez votre tontine, jamiya ou djangui
+
+Gérez votre tontine sans le cahier ni les messages éparpillés. Cette application de tontine aide l'organisateur à suivre chaque membre, chaque tour et chaque versement, au même endroit. Elle convient à la tontine entre amis, à la cotisation en famille, à l'association de quartier et à tout cercle d'épargne rotative (jamiya, susu, kameti, djangui).
+
+✅ Créez une tontine en moins d'une minute
+✅ Tours hebdomadaires, toutes les 2 semaines ou mensuels
+✅ Fixez l'ordre des versements par glisser-déposer ou par tirage au sort
+✅ Cochez qui a cotisé et voyez qui est en retard
+✅ Partagez l'état ou une relance avec le groupe en un geste
+
+👥 Une application de tontine pensée pour l'organisateur
+
+Tenir une tontine sur papier ou sur WhatsApp est une source de stress. Ajoutez les membres, indiquez la cotisation, et l'application construit le calendrier complet. Chaque cercle affiche le montant de la cagnotte, le tour en cours et le prochain bénéficiaire.
+
+✅ Ajoutez autant de membres que votre cercle en compte
+✅ Indiquez que la cagnotte a été remise une fois le versement fait
+✅ Gérez plusieurs tontines à la fois : famille, amis, collègues
+✅ Modèles prêts à l'emploi pour une tontine mensuelle ou hebdomadaire
+
+📅 Un calendrier clair pour chaque tour
+
+L'onglet Calendrier liste chaque tour avec sa date, le bénéficiaire et le montant. Tout le monde connaît son tour, et plus personne ne se demande qui reçoit ensuite.
+
+✅ Voyez le calendrier complet de la tontine, du premier au dernier tour
+✅ Partagez le calendrier en texte sur WhatsApp ou toute autre messagerie
+✅ Envoyez une relance aimable aux membres qui n'ont pas cotisé
+✅ Gardez une trace équitable du tirage au sort, à partager avec le groupe
+
+💱 38 devises, tous pays
+
+Utilisez l'application dans votre devise : EUR, USD, MAD, DZD, TND, CAD, CHF, GBP et bien d'autres. Une tontine à Paris, un djangui à Douala ou une cotisation à Casablanca fonctionnent de la même façon.
+
+✅ Simple et utilisable hors ligne
+
+C'est une application de suivi : elle ne détient, ne collecte et ne transfère aucun argent. Vos cercles, membres et paiements sont enregistrés sur votre téléphone, et le suivi fonctionne sans connexion. L'application affiche des publicités, et vous pouvez modifier vos choix de confidentialité dans les Réglages. Sauvegardez vos données sous forme de texte et restaurez-les sur un nouveau téléphone à tout moment.
+
+✅ Sans inscription
+✅ Français, anglais, arabe et espagnol
+✅ Thème clair et sombre, couleurs lisibles et contrastées
+✅ Un guide intégré qui explique le fonctionnement d'une tontine
+
+⭐ Gratuit pour 1 cercle, Pro en option
+
+La version gratuite gère 1 tontine. Pro (abonnement ou achat unique, au choix) débloque les cercles illimités, les rappels d'échéance, l'export CSV et les relevés par membre, et supprime les publicités. Vous pouvez restaurer vos achats à tout moment.
+
+🌟 À qui s'adresse cette application de tontine ?
+
+Aux organisateurs d'une tontine familiale, d'une cotisation entre collègues, d'une association de quartier ou d'un groupe d'amis. Et aussi aux membres qui veulent voir clairement le calendrier et leur tour de réception.
+
+📲 Lancez votre tontine dès aujourd'hui
+
+Ajoutez vos membres et laissez chaque tour se dérouler sereinement. Une tontine bien tenue est meilleure pour tout le groupe.
+
+Pour toute question : info@roidnet.com
