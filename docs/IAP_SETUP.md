@@ -3,7 +3,7 @@
 Nothing is created yet. Until the keys below are set, purchases are off and every feature is free.
 
 ## Build keys (never commit)
-`--dart-define=RC_KEY_ANDROID=goog_...` and `--dart-define=RC_KEY_IOS=appl_...` (RevenueCat public SDK keys).
+`--dart-define=RC_ANDROID_KEY=goog_...` and `--dart-define=RC_IOS_KEY=appl_...` (RevenueCat public SDK keys).
 
 ## Products (id pattern com.roidnet.<app>.<product>)
 | Product | Store id | Type | Price | Notes |

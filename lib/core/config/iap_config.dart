@@ -5,12 +5,12 @@ import 'package:flutter/foundation.dart';
 /// RevenueCat and product configuration.
 ///
 /// The public SDK keys are injected at build time so no key lives in the repo:
-///   --dart-define=RC_KEY_ANDROID=goog_xxx --dart-define=RC_KEY_IOS=appl_xxx
+///   --dart-define=RC_ANDROID_KEY=goog_xxx --dart-define=RC_IOS_KEY=appl_xxx
 /// While a key is empty, purchases are off and every feature stays free, so a
 /// build without keys can never lock a user out of something they cannot buy.
 class IAPConfig {
-  static const String _keyAndroid = String.fromEnvironment('RC_KEY_ANDROID');
-  static const String _keyIos = String.fromEnvironment('RC_KEY_IOS');
+  static const String _keyAndroid = String.fromEnvironment('RC_ANDROID_KEY');
+  static const String _keyIos = String.fromEnvironment('RC_IOS_KEY');
 
   /// RevenueCat entitlement that unlocks Pro.
   static const String entitlementId = 'pro';

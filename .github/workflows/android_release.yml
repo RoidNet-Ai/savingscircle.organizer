@@ -121,13 +121,13 @@ jobs:
       # --- Build Bundle (AAB) ---
       - name: Build Release AAB
         if: ${{ github.event.inputs.build_type == 'aab' || github.event.inputs.build_type == 'both' }}
-        run: flutter build appbundle --release --no-pub --dart-define=RC_KEY_ANDROID=${{ secrets.RC_KEY_ANDROID }} --dart-define=RC_KEY_IOS=${{ secrets.RC_KEY_IOS }}
+        run: flutter build appbundle --release --no-pub --dart-define=RC_ANDROID_KEY=${{ secrets.RC_ANDROID_KEY }} --dart-define=RC_IOS_KEY=${{ secrets.RC_IOS_KEY }}
 
 
       # --- Build APKs ---
       - name: Build Release APK
         if: ${{ github.event.inputs.build_type == 'apk' || github.event.inputs.build_type == 'both' }}
-        run: flutter build apk --release --target-platform android-arm64 --no-pub --dart-define=RC_KEY_ANDROID=${{ secrets.RC_KEY_ANDROID }} --dart-define=RC_KEY_IOS=${{ secrets.RC_KEY_IOS }}
+        run: flutter build apk --release --target-platform android-arm64 --no-pub --dart-define=RC_ANDROID_KEY=${{ secrets.RC_ANDROID_KEY }} --dart-define=RC_IOS_KEY=${{ secrets.RC_IOS_KEY }}
 
 
       # --- Create GitHub Release ---
