@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../models/circle.dart';
 import '../reminders.dart';
+import '../review_prompt.dart';
 
 /// Root application state: everything the app stores, in one JSON document.
 class AppState {
@@ -170,7 +171,10 @@ class AppController extends Notifier<AppState> {
       _update(circleId, (c) {
         final key = '$round|$memberId';
         final next = {...c.paid};
-        if (!next.remove(key)) next.add(key);
+        if (!next.remove(key)) {
+          next.add(key);
+          ReviewPrompt.afterSuccess();
+        }
         return c.copyWith(paid: next);
       });
 
