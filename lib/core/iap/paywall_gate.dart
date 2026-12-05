@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'pro_service.dart';
 
 /// Why the paywall opened. Picks the one-line reason shown at the top.
-enum PaywallReason { onboarding, circles, export, reminders, welcome }
+enum PaywallReason { onboarding, circles, members, export, reminders, welcome }
 
 /// Opens the paywall and returns true when the user is Pro afterwards. When
 /// the user closes the first paywall, the one-time welcome offer follows.

@@ -81,15 +81,30 @@ class _PaywallPageState extends State<PaywallPage> {
     });
   }
 
-  bool _hasTrial(Package p) {
-    if (p.packageType != PackageType.annual) return false;
+  /// Free-trial length in days read from the store product, or null when the
+  /// plan has no trial (or the length cannot be read). Never a fixed number.
+  int? _trialDaysOf(Package p) {
+    if (p.packageType != PackageType.annual) return null;
     try {
       final dynamic option = (p.storeProduct as dynamic).defaultOption;
-      return option?.freePhase != null;
+      final dynamic period = option?.freePhase?.billingPeriod;
+      if (period == null) return null;
+      final int v = period.value as int;
+      final String u = period.unit.toString().toLowerCase();
+      final days = u.contains('week')
+          ? v * 7
+          : u.contains('month')
+              ? v * 30
+              : u.contains('year')
+                  ? v * 365
+                  : v;
+      return days > 0 ? days : null;
     } catch (_) {
-      return false;
+      return null;
     }
   }
+
+  bool _hasTrial(Package p) => _trialDaysOf(p) != null;
 
   String _perMonth(Package p, String lang) => NumberFormat.simpleCurrency(
         name: p.storeProduct.currencyCode,
@@ -148,6 +163,7 @@ class _PaywallPageState extends State<PaywallPage> {
 
   String _reasonText(BuildContext context) => switch (widget.reason) {
         PaywallReason.circles => context.tr('paywallReasonCircle'),
+        PaywallReason.members => context.tr('paywallReasonMembers'),
         PaywallReason.export => context.tr('paywallReasonExport'),
         PaywallReason.reminders => context.tr('paywallReasonReminders'),
         PaywallReason.welcome => context.tr('welcomeBody'),
@@ -269,7 +285,7 @@ class _PaywallPageState extends State<PaywallPage> {
                           : Text(
                               trial
                                   ? context.tr('trialCta',
-                                      {'days': '${IAPConfig.trialDays}'})
+                                      {'days': '${_trialDaysOf(selected) ?? 0}'})
                                   : context.tr('continueCta'),
                               style: theme.textTheme.titleMedium?.copyWith(
                                   color: scheme.onPrimary,
@@ -317,7 +333,7 @@ class _PaywallPageState extends State<PaywallPage> {
     }
     if (trial) {
       return context.tr('trialLine', {
-        'days': '${IAPConfig.trialDays}',
+        'days': '${_trialDaysOf(p) ?? 0}',
         'price': p.storeProduct.priceString,
       });
     }

@@ -5,6 +5,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/analytics/analytics_service.dart';
 import '../../core/ads/ad_service.dart';
+import '../../core/config/iap_config.dart';
+import '../../core/iap/paywall_gate.dart';
+import '../../core/iap/pro_service.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/circle.dart';
 import '../../core/money.dart';
@@ -136,9 +139,14 @@ class _CircleEditorPageState extends ConsumerState<CircleEditorPage> {
     super.dispose();
   }
 
-  void _addMembers() {
+  Future<void> _addMembers() async {
     final names = splitNames(_newMember.text);
     if (names.isEmpty) return;
+    if (ProService.limited &&
+        _members.length + names.length > IAPConfig.freeMemberLimit) {
+      final ok = await openPaywall(context, PaywallReason.members);
+      if (!ok || !mounted) return;
+    }
     setState(() {
       _members = [
         ..._members,

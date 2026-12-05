@@ -28,11 +28,11 @@ class IAPConfig {
   static const String productYearlyWelcome =
       'com.roidnet.savingscircle.pro_yearly_welcome';
 
-  /// Days of free trial on the yearly plan (set on the product in the store).
-  static const int trialDays = 3;
-
   /// Free plan limit: circles a free user can create.
   static const int freeCircleLimit = 1;
+
+  /// Free plan limit: members in one circle. The 7th member needs Premium.
+  static const int freeMemberLimit = 6;
 
   static const String premiumStatusKey = 'is_premium';
 
