@@ -17,12 +17,20 @@ class AdService {
 
   static InterstitialAd? _interstitial;
   static bool _interstitialLoading = false;
-  static int _interstitialDelay = 2;
+  static int _interstitialDelay = 0;
+  static final DateTime _launch = DateTime.now();
+  static const _backoff = [
+    Duration(seconds: 30),
+    Duration(seconds: 60),
+    Duration(minutes: 5),
+    Duration(minutes: 5),
+    Duration(minutes: 5),
+  ];
   static DateTime? _lastInterstitial;
 
   static AppOpenAd? _appOpen;
   static bool _appOpenLoading = false;
-  static int _appOpenDelay = 2;
+  static int _appOpenDelay = 0;
   static DateTime? _appOpenLoadedAt;
   static DateTime? _lastFullScreenClosed;
   static DateTime? _pausedAt;
@@ -84,12 +92,14 @@ class AdService {
 
   static Future<void> _initSdk() async {
     if (_sdkReady) return;
-    await MobileAds.instance.updateRequestConfiguration(RequestConfiguration(
-      ageRestrictedTreatment: AdConfig.tagForChildDirectedTreatment
-          ? AgeRestrictedTreatment.child
-          : AgeRestrictedTreatment.unspecified,
-      maxAdContentRating: MaxAdContentRating.pg,
-    ));
+    await MobileAds.instance.updateRequestConfiguration(
+      RequestConfiguration(
+        ageRestrictedTreatment: AdConfig.tagForChildDirectedTreatment
+            ? AgeRestrictedTreatment.child
+            : AgeRestrictedTreatment.unspecified,
+        maxAdContentRating: MaxAdContentRating.pg,
+      ),
+    );
     await MobileAds.instance.initialize();
     _sdkReady = true;
     ready.value = true;
@@ -131,12 +141,14 @@ class AdService {
         onAdLoaded: (ad) {
           _interstitial = ad;
           _interstitialLoading = false;
-          _interstitialDelay = 2;
+          _interstitialDelay = 0;
         },
         onAdFailedToLoad: (error) {
           _interstitialLoading = false;
-          Future.delayed(Duration(seconds: _interstitialDelay), _loadInterstitial);
-          _interstitialDelay = (_interstitialDelay * 2).clamp(2, 64);
+          debugPrint('Interstitial failed (${error.code}): ${error.message}');
+          if (_interstitialDelay < _backoff.length) {
+            Future.delayed(_backoff[_interstitialDelay++], _loadInterstitial);
+          }
         },
       ),
     );
@@ -146,6 +158,13 @@ class AdService {
   static void maybeShowInterstitial() {
     final ad = _interstitial;
     if (!_sdkReady || ad == null || _showing || ProService.isPro.value) return;
+    // Quiet for the first minute, and never right after another full-screen ad.
+    if (DateTime.now().difference(_launch) < const Duration(minutes: 1)) return;
+    final closedAt = _lastFullScreenClosed;
+    if (closedAt != null &&
+        DateTime.now().difference(closedAt) < const Duration(minutes: 1)) {
+      return;
+    }
     final last = _lastInterstitial;
     if (last != null &&
         DateTime.now().difference(last) < const Duration(minutes: 3)) {
@@ -162,6 +181,9 @@ class AdService {
         _loadInterstitial();
       },
       onAdFailedToShowFullScreenContent: (a, error) {
+        debugPrint(
+          'Full-screen ad show failed (${error.code}): ${error.message}',
+        );
         a.dispose();
         _showing = false;
         _loadInterstitial();
@@ -182,12 +204,14 @@ class AdService {
           _appOpen = ad;
           _appOpenLoading = false;
           _appOpenLoadedAt = DateTime.now();
-          _appOpenDelay = 2;
+          _appOpenDelay = 0;
         },
         onAdFailedToLoad: (error) {
           _appOpenLoading = false;
-          Future.delayed(Duration(seconds: _appOpenDelay), _loadAppOpen);
-          _appOpenDelay = (_appOpenDelay * 2).clamp(2, 64);
+          debugPrint('App open failed (${error.code}): ${error.message}');
+          if (_appOpenDelay < _backoff.length) {
+            Future.delayed(_backoff[_appOpenDelay++], _loadAppOpen);
+          }
         },
       ),
     );
@@ -196,6 +220,7 @@ class AdService {
   static void _showAppOpenOnResume() {
     final ad = _appOpen;
     if (!_sdkReady || ad == null || _showing || ProService.isPro.value) return;
+    if (DateTime.now().difference(_launch) < const Duration(minutes: 1)) return;
     final paused = _pausedAt;
     if (paused == null ||
         DateTime.now().difference(paused) < const Duration(seconds: 15)) {
@@ -203,7 +228,7 @@ class AdService {
     }
     final closed = _lastFullScreenClosed;
     if (closed != null &&
-        DateTime.now().difference(closed) < const Duration(seconds: 30)) {
+        DateTime.now().difference(closed) < const Duration(minutes: 1)) {
       return;
     }
     final loaded = _appOpenLoadedAt;
@@ -224,6 +249,9 @@ class AdService {
         _loadAppOpen();
       },
       onAdFailedToShowFullScreenContent: (a, error) {
+        debugPrint(
+          'Full-screen ad show failed (${error.code}): ${error.message}',
+        );
         a.dispose();
         _showing = false;
         _loadAppOpen();
