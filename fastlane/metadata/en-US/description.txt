@@ -1,59 +1,59 @@
-🔄 Jamiya - Savings Circle & Susu: Run Your Jamiya, Susu or Kameti
+Jamiya - Savings Circle & Susu: Run Your Jamiya, Susu or Kameti
 
 Run your savings circle without the WhatsApp mess. Jamiya: Savings Circle App is a group savings app that helps the organizer track every member, every round and every payout, in one clean place. Works for jamiya, susu, paluwagan, kameti, committee and any rotating savings group.
 
-✅ Create a savings circle in under a minute
-✅ Weekly, biweekly or monthly rounds
-✅ Set the payout order by drag or by random draw
-✅ Tick who paid each round and see who is late
-✅ Share the status or a reminder to your group in one tap
+Create a savings circle in under a minute
+Weekly, biweekly or monthly rounds
+Set the payout order by drag or by random draw
+Tick who paid each round and see who is late
+Share the status or a reminder to your group in one tap
 
-👥 A Savings Circle App Built for the Organizer
+A Savings Circle App Built for the Organizer
 
 Managing a jamiya on paper or in chat is stressful. With this savings circle app you add members, set the monthly amount and let the app build the full schedule. Every circle shows the pot size, the current round and who receives next.
 
-✅ Add as many members as your circle has
-✅ Mark the pot as given when the payout is done
-✅ Keep several circles at once: family, friends, coworkers
-✅ Use ready templates for a monthly jamiya or a weekly susu
+Add as many members as your circle has
+Mark the pot as given when the payout is done
+Keep several circles at once: family, friends, coworkers
+Use ready templates for a monthly jamiya or a weekly susu
 
-📅 Clear Schedule for Every Jamiya Round
+Clear Schedule for Every Jamiya Round
 
 The schedule tab lists every round with its date, the member who receives and the amount. Your group always knows the turn. No more arguments about who is next in the savings circle.
 
-✅ See the full jamiya schedule from the first round to the last
-✅ Share the schedule as text to WhatsApp or any chat app
-✅ Send a friendly payment reminder to members who have not paid
-✅ Get due-date reminders on your phone
-✅ Export a CSV ledger and a statement for each member
-✅ Keep a fair draw record you can share with the group
+See the full jamiya schedule from the first round to the last
+Share the schedule as text to WhatsApp or any chat app
+Send a friendly payment reminder to members who have not paid
+Get due-date reminders on your phone
+Export a CSV ledger and a statement for each member
+Keep a fair draw record you can share with the group
 
-💱 38 Currencies, Any Country
+38 Currencies, Any Country
 
 Use the group savings app in your own currency: USD, EUR, GBP, SAR, AED, KWD, EGP, TRY, PKR, INR, NGN and many more. A kameti in Karachi, a susu in London or a jamiya in Riyadh all work the same way.
 
-🔒 Private, Offline and Simple
+Private, Offline and Simple
 
 This is a record-keeping app. It does not hold, collect or move money. Your circles, members and payments are stored on your phone, and tracking works with no internet. The app shows ads, and you can change your ad privacy choices in Settings. It also sends anonymous usage and crash reports (Firebase) so bugs get fixed. Save a backup as text and restore it on a new phone any time.
 
-✅ No account and no sign-up
-✅ English, Arabic, French and Spanish, with full right-to-left support for Arabic
-✅ Light and dark theme with readable, high-contrast colors
-✅ Built-in guide that explains how a savings circle works
+No account and no sign-up
+English, Arabic, French and Spanish, with full right-to-left support for Arabic
+Light and dark theme with readable, high-contrast colors
+Built-in guide that explains how a savings circle works
 
-⭐ Free for 1 Circle, Pro Is Optional
+Free for 1 Circle, Pro Is Optional
 
 The free version runs 1 savings circle. Pro (subscription or one-time purchase, your choice) unlocks unlimited circles, due-date reminders, CSV export and member statements. You can restore your purchases any time.
 
-❓ How Does a Savings Circle Work?
+How Does a Savings Circle Work?
 
 In a savings circle every member pays the same amount each round, and one member takes the whole pot. A circle of 8 members paying 1,000 a month pays out 8,000 every month, and after 8 months everyone has received once. People call it jamiya in Arabic, susu in West Africa and the Caribbean, kameti in Pakistan and India, paluwagan in the Philippines and tanda in Mexico. The app builds this schedule for you and keeps it clear and fair for the whole group.
 
-🌟 Who Is This Jamiya App For?
+Who Is This Jamiya App For?
 
 Organizers of a family jamiya, office committee, neighborhood susu or friends' paluwagan. Also for members who want a clear view of the savings circle schedule and their payout turn.
 
-📲 Start Your Savings Circle Today
+Start Your Savings Circle Today
 
 Download Jamiya: Savings Circle App, add your members and let every round run smoothly. A calm, organized jamiya is better for everyone in the group.
 
