@@ -43,7 +43,7 @@ This is a record-keeping app. It does not hold, collect or move money. Your circ
 
 ⭐ Free for 1 Circle, Pro Is Optional
 
-The free version runs 1 savings circle. Pro (subscription or one-time purchase, your choice) unlocks unlimited circles, due-date reminders, CSV export and member statements, and removes ads. You can restore your purchases any time.
+The free version runs 1 savings circle. Pro (subscription or one-time purchase, your choice) unlocks unlimited circles, due-date reminders, CSV export and member statements. You can restore your purchases any time.
 
 ❓ How Does a Savings Circle Work?
 
