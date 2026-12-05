@@ -63,7 +63,8 @@ class AdService {
           if (!done.isCompleted) done.complete();
         },
       );
-      await done.future;
+      // Do not let a hung consent call block ads forever (QA: 20 s cap).
+      await done.future.timeout(const Duration(seconds: 20), onTimeout: () {});
       if (await ConsentInformation.instance.canRequestAds()) {
         await _askTracking();
         await _initSdk();
