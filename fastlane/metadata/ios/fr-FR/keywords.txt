@@ -1,1 +1,1 @@
-tontine,épargne,groupe,cotisations,tours,versements
+versements,mutuelle,cagnotte,collectif,rotatif

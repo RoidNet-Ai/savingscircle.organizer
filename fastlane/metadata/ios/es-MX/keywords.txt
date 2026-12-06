@@ -1,1 +1,1 @@
-tanda,cundina,ahorro,grupo,turnos,cuotas,pagos
+grupo,cooperativa,bolsa,rotativo,fondo,amigos
