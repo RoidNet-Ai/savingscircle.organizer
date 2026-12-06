@@ -16,7 +16,7 @@ class AppState {
     this.circles = const [],
     this.localeCode = 'system',
     this.themeCode = 'system',
-    this.accentColor = 0xFF00796B,
+    this.accentColor = 0xFFD9593D,
     this.defaultCurrency = 'USD',
     this.remindersOn = false,
   });

@@ -42,14 +42,14 @@ List<String> splitNames(String input) => input
     .toList();
 
 const List<int> kCircleColors = [
-  0xFF00796B,
-  0xFF1565C0,
-  0xFF6A1B9A,
-  0xFFC62828,
-  0xFFE65100,
-  0xFF2E7D32,
-  0xFF37474F,
-  0xFFAD1457,
+  0xFFD9593D, // terracotta
+  0xFF4A2C4A, // plum
+  0xFFB26A00, // deep saffron
+  0xFF8A4B2D, // clay brown
+  0xFF7A3E52, // rosewood
+  0xFF5C4A72, // dusk violet
+  0xFF9C5A1E, // amber clay
+  0xFF6E3B2E, // dark sienna
 ];
 
 class CircleEditorPage extends ConsumerStatefulWidget {

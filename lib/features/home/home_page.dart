@@ -11,6 +11,7 @@ import '../../core/models/circle.dart';
 import '../../core/money.dart';
 import '../../core/store/app_store.dart';
 import '../circles/circle_widgets.dart';
+import 'circle_wheel.dart';
 
 /// Opens the editor. A free user with one circle sees the paywall first.
 Future<void> _newCircle(BuildContext context, int count) async {
@@ -190,7 +191,7 @@ class _LateCard extends StatelessWidget {
   }
 }
 
-class _CircleCard extends StatelessWidget {
+class _CircleCard extends ConsumerWidget {
   const _CircleCard(
       {required this.circle, required this.today, required this.lang});
 
@@ -199,7 +200,7 @@ class _CircleCard extends StatelessWidget {
   final String lang;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final c = circle;
     final finished = c.finished;
@@ -266,13 +267,29 @@ class _CircleCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
               ],
-              ClipRRect(
-                borderRadius: BorderRadius.circular(4),
-                child: LinearProgressIndicator(
-                  value: c.progress,
-                  minHeight: 8,
+              if (hasRounds) ...[
+                const SizedBox(height: 4),
+                Center(
+                  child: CircleWheel(
+                    circle: c,
+                    round: round,
+                    size: 168,
+                    onMarkPaid: finished
+                        ? null
+                        : (memberId) => ref
+                            .read(appProvider.notifier)
+                            .togglePaid(c.id, round, memberId),
+                  ),
                 ),
-              ),
+              ] else ...[
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: LinearProgressIndicator(
+                    value: c.progress,
+                    minHeight: 8,
+                  ),
+                ),
+              ],
               const SizedBox(height: 6),
               Text(
                 finished

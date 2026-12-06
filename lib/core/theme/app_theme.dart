@@ -1,20 +1,50 @@
 import 'package:material_ui/material_ui.dart';
 
+/// Savings-circle identity colors (Rule 31): sand, terracotta, saffron, plum.
+class AppColors {
+  static const Color sand = Color(0xFFFFF4E6);
+  static const Color terracotta = Color(0xFFD9593D);
+  static const Color saffron = Color(0xFFF2A93B);
+  static const Color plum = Color(0xFF4A2C4A);
+  static const Color plumSoft = Color(0xFF6A4E63);
+  static const Color clay = Color(0xFF241619);
+  static const Color sandInk = Color(0xFFFFF4E6);
+}
+
 /// App-wide Material 3 theme. All colors and text styles come from here,
 /// never hardcoded inline (RoidNet standard).
 ThemeData appTheme(Brightness brightness, Color seedColor,
     {bool arabic = false}) {
-  final scheme = ColorScheme.fromSeed(
+  final light = brightness == Brightness.light;
+  var scheme = ColorScheme.fromSeed(
     seedColor: seedColor,
     brightness: brightness,
   );
+  scheme = light
+      ? scheme.copyWith(
+          onSurface: AppColors.plum,
+          onSurfaceVariant: AppColors.plumSoft,
+          secondary: AppColors.saffron,
+          onSecondary: AppColors.plum,
+        )
+      : scheme.copyWith(
+          surface: AppColors.clay,
+          onSurface: AppColors.sandInk,
+          secondary: AppColors.saffron,
+          onSecondary: AppColors.clay,
+        );
   final base = ThemeData(useMaterial3: true, colorScheme: scheme);
-  // Almarai (OFL) is the brand font in both languages.
-  final textTheme = base.textTheme.apply(fontFamily: 'Almarai');
+  // Nunito for Latin, Tajawal (Cairo fallback) for Arabic.
+  final textTheme = base.textTheme.apply(
+    fontFamily: arabic ? 'Tajawal' : 'Nunito',
+    fontFamilyFallback:
+        arabic ? const ['Cairo', 'Almarai'] : const ['Tajawal', 'Cairo'],
+  );
 
   return base.copyWith(
     textTheme: textTheme,
     primaryTextTheme: textTheme,
+    scaffoldBackgroundColor: light ? AppColors.sand : AppColors.clay,
     appBarTheme: AppBarTheme(
       centerTitle: false,
       backgroundColor: scheme.surface,

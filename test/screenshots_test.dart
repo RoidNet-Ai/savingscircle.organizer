@@ -46,7 +46,21 @@ void main() {
       'Almarai-Light.ttf',
     ]) {
       final data = File('assets/fonts/almarai/$f').readAsBytesSync();
-      final loader = FontLoader('Almarai')
+      for (final spec in {
+      'Nunito': ['Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold'],
+      'Tajawal': ['Regular', 'Medium', 'Bold'],
+      'Cairo': ['Regular', 'Medium', 'SemiBold', 'Bold'],
+    }.entries) {
+      final l = FontLoader(spec.key);
+      for (final w in spec.value) {
+        final data = File(
+          'assets/fonts/${spec.key.toLowerCase()}/${spec.key}-$w.ttf',
+        ).readAsBytesSync();
+        l.addFont(Future.value(ByteData.view(data.buffer)));
+      }
+      await l.load();
+    }
+    final loader = FontLoader('Almarai')
         ..addFont(Future.value(ByteData.view(data.buffer)));
       await loader.load();
     }

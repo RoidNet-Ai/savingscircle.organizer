@@ -1,3 +1,5 @@
+import '../home/circle_wheel.dart';
+import 'dart:math';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -377,6 +379,95 @@ class _RoundCard extends ConsumerWidget {
   }
 }
 
+/// Spin-and-reveal draw: the wheel spins, lands on the first receiver,
+/// then the drawn order is committed with its fairness seed.
+Future<void> _spinDraw(BuildContext context, WidgetRef ref, Circle c) async {
+  final seed = await showDialog<int>(
+    context: context,
+    barrierDismissible: false,
+    builder: (_) => _SpinDrawDialog(circle: c),
+  );
+  if (seed == null) return;
+  ref.read(appProvider.notifier).shuffleOrder(c.id, seed: seed);
+}
+
+class _SpinDrawDialog extends StatefulWidget {
+  const _SpinDrawDialog({required this.circle});
+  final Circle circle;
+
+  @override
+  State<_SpinDrawDialog> createState() => _SpinDrawDialogState();
+}
+
+class _SpinDrawDialogState extends State<_SpinDrawDialog>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _ctrl;
+  late final Animation<double> _turn;
+  late final int _seed;
+
+  @override
+  void initState() {
+    super.initState();
+    _seed = Random().nextInt(2147483646) + 1;
+    final n = widget.circle.members.length;
+    // Land on the segment that the seeded shuffle puts first.
+    final drawn = [...widget.circle.members]..shuffle(Random(_seed));
+    final target = drawn.isEmpty
+        ? -1
+        : widget.circle.members.indexWhere((m) => m.id == drawn.first.id);
+    // Rotation that brings [target]'s segment center to the top pointer.
+    final landing = target < 0
+        ? 0.0
+        : -(target + 0.5) * 2 * pi / max(n, 1);
+    _ctrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2600),
+    );
+    _turn = Tween<double>(begin: 0, end: 6 * 2 * pi + landing).animate(
+      CurvedAnimation(parent: _ctrl, curve: Curves.easeOutCubic),
+    );
+    _ctrl.forward().whenComplete(() {
+      if (mounted) Navigator.of(context).pop(_seed);
+    });
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              context.tr('drawOrder'),
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 16),
+            AnimatedBuilder(
+              animation: _turn,
+              builder: (_, _) => CircleWheel(
+                circle: widget.circle,
+                round: 0,
+                size: 220,
+                rotation: _turn.value,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _MembersTab extends ConsumerWidget {
   const _MembersTab({required this.circle});
 
@@ -404,7 +495,7 @@ class _MembersTab extends ConsumerWidget {
               ),
               if (canReorder)
                 TextButton.icon(
-                  onPressed: () => ctrl.shuffleOrder(c.id),
+                  onPressed: () => _spinDraw(context, ref, c),
                   icon: const Icon(Icons.casino_outlined),
                   label: Text(context.tr('drawOrder')),
                 ),
