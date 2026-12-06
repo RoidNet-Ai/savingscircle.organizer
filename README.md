@@ -26,3 +26,5 @@ chit fund). Flutter, Android first, EN/AR with RTL.
 - `ci.yml`: analyze, test, debug-signed release build (push to main)
 - `screenshots.yml`: store golden screenshots (manual)
 - `android_release.yml`: signed release + Telegram delivery (manual)
+
+Versioning: `pubspec.yaml` 1.0.0+1 is a placeholder; `android_release.yml` sets version name/code from its manual workflow inputs at build time (internal builds have used vc3-vc6).
