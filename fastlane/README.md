@@ -6,3 +6,5 @@ App Store (`fastlane deliver`): `fastlane/metadata/<locale>/` with name, subtitl
 Header (3840x1646) and search (1920x1280) images are marketing assets, not uploaded by deliver.
 
 Languages: en-US, ar, fr-FR, es-419 (Play); en-US, ar-SA, fr-FR, es-MX (App Store). FR and ES screenshots are added after the screenshots workflow runs for fr and es.
+
+iOS metadata: `fastlane/metadata/ios/<locale>/` is the canonical iOS source; top-level `fastlane/metadata/<locale>/` dirs are synced copies of it.
