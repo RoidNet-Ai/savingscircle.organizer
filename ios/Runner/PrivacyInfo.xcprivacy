@@ -39,6 +39,11 @@
 	<key>NSPrivacyTracking</key>
 	<true/>
 	<key>NSPrivacyTrackingDomains</key>
-	<array/>
+	<array>
+		<string>doubleclick.net</string>
+		<string>googleadservices.com</string>
+		<string>googlesyndication.com</string>
+		<string>google.com</string>
+	</array>
 </dict>
 </plist>
