@@ -59,6 +59,15 @@ class StatusPill extends StatelessWidget {
 }
 
 /// Due-date pill for [round] of [circle], relative to [today].
+/// Natural due wording with proper plurals per language.
+String _dueText(BuildContext context, int days) {
+  final ar = Localizations.localeOf(context).languageCode == 'ar';
+  if (days == 1) return context.tr('dueTomorrow');
+  if (days == 2) return context.tr('dueInTwo');
+  if (ar && days > 10) return context.tr('dueInDaysMany', {'n': '$days'});
+  return context.tr('dueInDays', {'n': '$days'});
+}
+
 Widget duePill(BuildContext context, Circle circle, int round, DateTime today) {
   final scheme = Theme.of(context).colorScheme;
   final days = circle.daysUntil(round, today);
@@ -71,7 +80,7 @@ Widget duePill(BuildContext context, Circle circle, int round, DateTime today) {
     return StatusPill(text: context.tr('dueToday'), color: scheme.error);
   }
   return StatusPill(
-    text: context.tr('dueInDays', {'n': '$days'}),
+    text: _dueText(context, days),
     color: days <= 3 ? const Color(0xFFE65100) : scheme.primary,
   );
 }
