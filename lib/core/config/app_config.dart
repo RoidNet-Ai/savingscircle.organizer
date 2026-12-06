@@ -10,7 +10,7 @@ class AppConfig {
   // Feature flags
   static const bool supportsHuawei = false;
   static const bool isReligiousApp = false;
-  static const String appStoreId = '';
+  static const String appStoreId = '6839987551';
 
   // Branding & contacts
   static String get roidnetUrl =>
