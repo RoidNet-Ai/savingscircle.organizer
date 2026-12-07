@@ -34,3 +34,39 @@ workflows:
         api_key: $APP_STORE_CONNECT_PRIVATE_KEY
         key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
         issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+
+  review-video:
+    name: Review video (simulator)
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      vars:
+        RC_IOS_KEY: Encrypted(Z0FBQUFBQnJGcU1fc0w1Zzk0TC1sX1lNM2Q3T3NuZHN3bG83VDhIVFY4QlRuLVluSUlhNm9NZFF2RjFSdkpUMkVTZ0RRbnZOeFRlMmV2YkcyX0dSOUxHV0xham9qZE5aLW1pbEJhYzNXSXVDdk9sMkFKTFBWNjN4bFJrTXg1VkkyTXllQWt5OTVaejA=)
+    scripts:
+      - name: Flutter packages
+        script: flutter packages pub get
+      - name: Record simulator flow
+        script: |
+          set -x
+          UDID=$(xcrun simctl list devices available | grep -E "iPhone 1[5-9]( Pro)? \(" | head -1 | grep -oE '[0-9A-F]{8}-[0-9A-F-]{27}')
+          echo "UDID=$UDID"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          mkdir -p build/video
+          flutter test integration_test/review_flow_test.dart -d "$UDID" --dart-define=REVIEW_VIDEO=true --dart-define=RC_IOS_KEY=$RC_IOS_KEY > build/video/test_log.txt 2>&1 &
+          TEST=$!
+          for i in $(seq 1 100); do grep -q -i "Xcode build done\|Running Xcode build\|Syncing files" build/video/test_log.txt && break; sleep 3; done
+          xcrun simctl io "$UDID" recordVideo --codec=h264 --force build/video/review.mp4 &
+          REC=$!
+          wait $TEST || true
+          sleep 4
+          kill -INT $REC || true
+          wait $REC || true
+          cat build/video/test_log.txt | tail -60
+          xcrun simctl io "$UDID" screenshot build/video/final.png || true
+          ls -la build/video
+    artifacts:
+      - build/video/*
