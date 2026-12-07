@@ -55,7 +55,7 @@ workflows:
           mkdir -p build/video
           flutter test integration_test/review_flow_test.dart -d "$UDID" --dart-define=REVIEW_VIDEO=true > build/video/test_log.txt 2>&1 &
           TEST=$!
-          for i in $(seq 1 600); do grep -q "Xcode build done" build/video/test_log.txt && break; sleep 3; done
+          for i in $(seq 1 100); do grep -q -i "Xcode build done\|Running Xcode build\|Syncing files" build/video/test_log.txt && break; sleep 3; done
           xcrun simctl io "$UDID" recordVideo --codec=h264 --force build/video/review.mp4 &
           REC=$!
           wait $TEST || true
