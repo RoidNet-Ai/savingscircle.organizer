@@ -73,18 +73,23 @@ void main() {
     // 3. Create a circle
     await tapText(t, 'New circle');
     await tapText(t, 'Family circle');
-    final fields = find.byType(TextField);
-    if (fields.evaluate().length >= 2) {
-      await t.enterText(fields.at(1), '200');
-      await wait(t, 1);
+    final amount = find.widgetWithText(TextField, 'Amount');
+    if (amount.evaluate().isNotEmpty) {
+      await t.ensureVisible(amount.first);
+      await t.enterText(amount.first, '200');
+      await wait(t, 1.2);
     }
     for (final n in ['Amina', 'Omar', 'Layla', 'Yusuf']) {
       final hint = find.widgetWithText(TextField, 'Add a member name');
       if (hint.evaluate().isNotEmpty) {
         await t.ensureVisible(hint.first);
         await t.enterText(hint.first, n);
-        await t.testTextInput.receiveAction(TextInputAction.done);
-        await wait(t, 0.8);
+        await wait(t, 0.6);
+        final add = find.byIcon(Icons.add_rounded);
+        if (add.evaluate().isNotEmpty) {
+          await t.tap(add.last, warnIfMissed: false);
+        }
+        await wait(t, 1.0);
       }
     }
     await tapText(t, 'Create circle', after: 3);
