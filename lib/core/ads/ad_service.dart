@@ -46,6 +46,7 @@ class AdService {
   /// Consent first, then the SDK. Call once at startup (not awaited).
   static Future<void> start() async {
     // Pro users never see ads, so consent is not needed either.
+    if (const bool.fromEnvironment('REVIEW_VIDEO')) return; // review-video branch only
     if (!AdConfig.adsEnabled || _started || ProService.isPro.value) return;
     _started = true;
     try {

@@ -53,13 +53,16 @@ workflows:
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
           mkdir -p build/video
+          flutter test integration_test/review_flow_test.dart -d "$UDID" --dart-define=REVIEW_VIDEO=true > build/video/test_log.txt 2>&1 &
+          TEST=$!
+          for i in $(seq 1 600); do grep -q "Xcode build done" build/video/test_log.txt && break; sleep 3; done
           xcrun simctl io "$UDID" recordVideo --codec=h264 --force build/video/review.mp4 &
           REC=$!
-          sleep 3
-          flutter test integration_test/review_flow_test.dart -d "$UDID" 2>&1 | tee build/video/test_log.txt || true
-          sleep 3
+          wait $TEST || true
+          sleep 4
           kill -INT $REC || true
           wait $REC || true
+          cat build/video/test_log.txt | tail -60
           xcrun simctl io "$UDID" screenshot build/video/final.png || true
           ls -la build/video
     artifacts:

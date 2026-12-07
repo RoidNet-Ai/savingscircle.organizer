@@ -56,7 +56,7 @@ void main() {
     for (var i = 0; i < 4; i++) {
       if (!await tapText(t, 'Next')) break;
     }
-    await tapText(t, 'Get started', after: 4); // opens paywall
+    await tapText(t, "Get started", after: 5); // opens paywall
 
     // 2. Paywall as shown after onboarding
     await wait(t, 3);
