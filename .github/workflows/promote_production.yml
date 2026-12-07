@@ -1,0 +1,40 @@
+name: Promote internal build to Play PRODUCTION (explicit user go only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: 'Version code already on the internal track'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+      - run: gem install fastlane --no-document
+      - name: Promote internal to production
+        env:
+          PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: |
+          printf '%s' "$PLAY_SA_JSON" > play-sa.json
+          fastlane supply --package_name com.roidnet.savingscircle.organizer --track internal --track_promote_to production --version_code ${{ github.event.inputs.version_code }} --track_promote_release_status draft --release_status draft --json_key play-sa.json --skip_upload_apk true --skip_upload_aab true --skip_upload_metadata true --skip_upload_images true --skip_upload_screenshots true
+      - name: Verify production track via Play API
+        env:
+          PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: |
+          printf '%s' "$PLAY_SA_JSON" > play-sa.json
+          gcloud auth activate-service-account --key-file=play-sa.json >/dev/null
+          T=$(gcloud auth print-access-token --scopes=https://www.googleapis.com/auth/androidpublisher)
+          B=https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.roidnet.savingscircle.organizer
+          E=$(curl -s -X POST -H "Authorization: Bearer $T" -H 'Content-Length: 0' "$B/edits" | jq -r .id)
+          echo "== production track"; curl -s -H "Authorization: Bearer $T" "$B/edits/$E/tracks/production" | jq -c '{track, releases: [.releases[]? | {name, status, versionCodes, userFraction}]}'
+          echo "== internal track"; curl -s -H "Authorization: Bearer $T" "$B/edits/$E/tracks/internal" | jq -c '{track, releases: [.releases[]? | {name, status, versionCodes}]}'
+          curl -s -X DELETE -H "Authorization: Bearer $T" "$B/edits/$E" >/dev/null
+          rm -f play-sa.json
