@@ -49,4 +49,9 @@ class AppConfig {
       : 'https://apps.apple.com/app/id$appStoreId?utm_source=$packageSuffix';
   static String get playStoreUrl =>
       'https://play.google.com/store/apps/details?id=$packageName&utm_source=$packageSuffix';
+
+  // Standard RoidNet settings/contact config (skills: roidnet-standards)
+  static const String feedbackCollection = 'feedback';
+  static String get iqraUrl =>
+      'https://roidnet.com/links/iqra.html?utm_source=$packageSuffix';
 }
