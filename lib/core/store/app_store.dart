@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../models/circle.dart';
+import '../theme/app_theme.dart';
 import '../reminders.dart';
 import '../review_prompt.dart';
 
@@ -68,7 +69,11 @@ class AppState {
             .toList(),
         localeCode: (j['locale'] as String?) ?? 'system',
         themeCode: (j['theme'] as String?) ?? 'system',
-        accentColor: (j['accent'] as int?) ?? 0xFF00796B,
+        // A stored state written before the accent existed has no key. It must
+        // land on the current accent, not the teal the app used to ship: a
+        // migrated user would otherwise get teal on a sand and terracotta
+        // design, which reads as a bug rather than a preference.
+        accentColor: (j['accent'] as int?) ?? AppColors.terracotta.toARGB32(),
         defaultCurrency: (j['currency'] as String?) ?? 'USD',
         remindersOn: (j['reminders'] as bool?) ?? false,
       );
