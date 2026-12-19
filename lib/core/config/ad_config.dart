@@ -35,17 +35,11 @@ class AdConfig {
 
   static bool get _android => Platform.isAndroid;
 
-  static String get bannerUnitId => kReleaseMode
-      ? (_android ? _bannerAndroid : _bannerIos)
-      : (_testBannerAndroid);
+  static String get bannerUnitId => _android ? _bannerAndroid : _bannerIos;
 
-  static String get interstitialUnitId => kReleaseMode
-      ? (_android ? _interstitialAndroid : _interstitialIos)
-      : (_testInterstitialAndroid);
+  static String get interstitialUnitId => _android ? _interstitialAndroid : _interstitialIos;
 
-  static String get appOpenUnitId => kReleaseMode
-      ? (_android ? _appOpenAndroid : _appOpenIos)
-      : (_testAppOpenAndroid);
+  static String get appOpenUnitId => _android ? _appOpenAndroid : _appOpenIos;
 
   /// True only when a real unit id is configured for this build.
   /// No test id is ever used as a fallback: without a real unit the app
