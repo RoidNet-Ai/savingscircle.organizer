@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:io' show Platform;
 
-import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:flutter/widgets.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
@@ -36,10 +35,10 @@ class AdService {
   static DateTime? _pausedAt;
 
   /// True when the user denied tracking (iOS) so ads must be non-personalized.
-  static bool _nonPersonalized = false;
+  static bool _nonPersonalized = true;
 
   static AdRequest request() =>
-      AdRequest(nonPersonalizedAds: _nonPersonalized ? true : null);
+      AdRequest(nonPersonalizedAds: true);
 
   static final ValueNotifier<bool> ready = ValueNotifier<bool>(false);
 
@@ -77,18 +76,7 @@ class AdService {
   /// iOS App Tracking Transparency prompt, before the ads SDK starts.
   static Future<void> _askTracking() async {
     if (!Platform.isIOS) return;
-    try {
-      var status = await AppTrackingTransparency.trackingAuthorizationStatus;
-      if (status == TrackingStatus.notDetermined) {
-        // The system prompt only shows while the app is active.
-        await Future<void>.delayed(const Duration(milliseconds: 1500));
-        status = await AppTrackingTransparency.requestTrackingAuthorization();
-      }
-      _nonPersonalized = status != TrackingStatus.authorized;
-    } catch (e) {
-      _nonPersonalized = true;
-      debugPrint('Tracking prompt skipped: $e');
-    }
+
   }
 
   static Future<void> _initSdk() async {

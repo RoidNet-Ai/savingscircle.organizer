@@ -33,29 +33,22 @@ class AdConfig {
   static const String nativeAndroid = 'ca-app-pub-1953373847953177/5481823041';
   static const String nativeIos = 'ca-app-pub-1953373847953177/7113781875';
 
-  // Google test ids.
-  static const String _testBannerAndroid =
-      'ca-app-pub-3940256099942544/9214589741';
-  static const String _testBannerIos = 'ca-app-pub-3940256099942544/2435281174';
-  static const String _testInterstitialAndroid =
-      'ca-app-pub-3940256099942544/1033173712';
-  static const String _testInterstitialIos =
-      'ca-app-pub-3940256099942544/4411468910';
-  static const String _testAppOpenAndroid =
-      'ca-app-pub-3940256099942544/9257395921';
-  static const String _testAppOpenIos = 'ca-app-pub-3940256099942544/5575463023';
-
   static bool get _android => Platform.isAndroid;
 
   static String get bannerUnitId => kReleaseMode
       ? (_android ? _bannerAndroid : _bannerIos)
-      : (_android ? _testBannerAndroid : _testBannerIos);
+      : (_testBannerAndroid);
 
   static String get interstitialUnitId => kReleaseMode
       ? (_android ? _interstitialAndroid : _interstitialIos)
-      : (_android ? _testInterstitialAndroid : _testInterstitialIos);
+      : (_testInterstitialAndroid);
 
   static String get appOpenUnitId => kReleaseMode
       ? (_android ? _appOpenAndroid : _appOpenIos)
-      : (_android ? _testAppOpenAndroid : _testAppOpenIos);
+      : (_testAppOpenAndroid);
+
+  /// True only when a real unit id is configured for this build.
+  /// No test id is ever used as a fallback: without a real unit the app
+  /// shows no ads at all.
+  static bool get isConfigured => bannerUnitId.isNotEmpty;
 }
