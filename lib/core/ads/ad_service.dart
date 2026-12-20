@@ -35,7 +35,6 @@ class AdService {
   static DateTime? _pausedAt;
 
   /// True when the user denied tracking (iOS) so ads must be non-personalized.
-  static bool _nonPersonalized = true;
 
   static AdRequest request() =>
       AdRequest(nonPersonalizedAds: true);
