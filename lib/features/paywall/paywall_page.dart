@@ -108,7 +108,7 @@ class _PaywallPageState extends State<PaywallPage> {
 
   String _perMonth(Package p, String lang) => NumberFormat.simpleCurrency(
         name: p.storeProduct.currencyCode,
-        locale: numberLocale(lang),
+        locale: numericLocale(lang),
       ).format(p.storeProduct.price / 12);
 
   int? _savePct(Package yearly, Package? reference) {

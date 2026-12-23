@@ -54,6 +54,22 @@ void main() {
     expect(find.text('جمعية العائلة'), findsOneWidget);
   });
 
+  // The defect this guards: the payout date on the Arabic circle screen came
+  // back in Arabic-Indic digits while every amount beside it was Latin.
+  testWidgets('an Arabic screen shows dates and amounts in Latin digits',
+      (tester) async {
+    tall(tester);
+    await tester.pumpWidget(wrap(const CircleDetailPage(circleId: 'c1'), arabic: true));
+    await tester.pumpAndSettle();
+    final arabicDigits = RegExp(r'[\u0660-\u0669\u06F0-\u06F9]');
+    final texts = tester.widgetList<Text>(find.byType(Text));
+    expect(texts, isNotEmpty);
+    for (final t in texts) {
+      final body = t.data ?? t.textSpan?.toPlainText() ?? '';
+      expect(arabicDigits.hasMatch(body), isFalse, reason: body);
+    }
+  });
+
   testWidgets('home shows empty state without circles', (tester) async {
     tall(tester);
     await tester.pumpWidget(wrap(const HomePage(), state: const AppState()));

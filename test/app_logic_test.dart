@@ -192,6 +192,25 @@ void main() {
       expect(formatMoney(1234.5, 'USD', 'en'), '\$1,234.50');
     });
 
+    // Owner rule: Latin digits in every language, only the symbol and the
+    // month name localized. Arabic used to come back in Arabic-Indic digits.
+    const arabicDigits = r'[\u0660-\u0669\u06F0-\u06F9]';
+
+    test('Arabic money keeps Latin digits', () {
+      final s = formatMoney(1234.5, 'SAR', 'ar');
+      expect(s, contains('1,234.50'));
+      expect(s, isNot(matches(RegExp(arabicDigits))));
+    });
+
+    test('Arabic dates keep the Arabic month name and Latin digits', () {
+      final s = formatDate('2026-12-23', 'ar');
+      expect(s, contains('23'));
+      expect(s, contains('2026'));
+      expect(s, isNot(matches(RegExp(arabicDigits))));
+      expect(RegExp(r'[\u0600-\u06FF]').hasMatch(s), isTrue,
+          reason: 'the month name stays Arabic');
+    });
+
     test('share texts include recipient, names and amounts', () {
       final c = seedState().circleById('c1')!;
       final round = ShareText.round(c, 3, 'en');

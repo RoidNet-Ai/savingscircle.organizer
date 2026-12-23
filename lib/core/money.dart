@@ -55,6 +55,29 @@ const Map<String, String> _namesEs = {
 String numberLocale(String languageCode) =>
     const {'ar', 'fr', 'es'}.contains(languageCode) ? languageCode : 'en';
 
+/// Locale for the digits themselves.
+///
+/// Latin digits (0-9) in every language is the owner rule: an amount in Arabic
+/// reads 1,234.50 with an Arabic symbol, never ١٬٢٣٤٫٥٠. Only the currency
+/// symbol and the month name are localized, so the number formatter never takes
+/// the Arabic locale while the date formatter still does.
+String numericLocale(String languageCode) =>
+    languageCode == 'ar' ? 'en' : numberLocale(languageCode);
+
+/// Maps Arabic-Indic (U+0660-U+0669) and Extended Arabic-Indic (U+06F0-U+06F9)
+/// digits back to ASCII.
+///
+/// A date takes its month name from the Arabic locale, and the locale brings
+/// its own digits with the name. This puts the digits back to 0-9 and leaves
+/// the name alone.
+String latinDigits(String text) => text.replaceAllMapped(
+      RegExp(r'[\u0660-\u0669\u06F0-\u06F9]'),
+      (m) {
+        final c = m[0]!.codeUnitAt(0);
+        return '${c >= 0x6F0 ? c - 0x6F0 : c - 0x660}';
+      },
+    );
+
 String _withSymbol(String formatted, CurrencyInfo info, String languageCode) {
   final ascii = info.symbol.codeUnits.every((u) => u < 128);
   if (languageCode == 'ar') return '$formatted\u00A0${info.symbol}';
@@ -111,10 +134,11 @@ CurrencyInfo currencyInfo(String code) => kCurrencies.firstWhere(
     );
 
 /// Formats [amount] in [currencyCode] for [languageCode], e.g. `$1,250.00`
-/// or `١٬٢٥٠٫٠٠ ر.س` depending on locale digits settings.
+/// or `1,250.00 ر.س` - Latin digits in every language, with only the symbol
+/// localized (owner rule).
 String formatMoney(double amount, String currencyCode, String languageCode) {
   final info = currencyInfo(currencyCode);
-  final locale = numberLocale(languageCode);
+  final locale = numericLocale(languageCode);
   final number = NumberFormat('#,##0.00', locale);
   final formatted = info.decimals == 2
       ? number.format(amount)
@@ -125,7 +149,7 @@ String formatMoney(double amount, String currencyCode, String languageCode) {
 /// Compact money format without decimals when the value is whole.
 String formatMoneyCompact(double amount, String currencyCode, String languageCode) {
   final info = currencyInfo(currencyCode);
-  final locale = numberLocale(languageCode);
+  final locale = numericLocale(languageCode);
   final hasFraction = amount != amount.roundToDouble();
   final pattern = info.decimals == 0 || !hasFraction ? '#,##0' : '#,##0.00';
   final formatted = NumberFormat(pattern, locale).format(amount);
@@ -138,7 +162,9 @@ String formatDate(String key, String languageCode) {
   try {
     final p = key.split('-').map(int.parse).toList();
     final d = DateTime(p[0], p[1], p[2]);
-    return DateFormat.yMMMd(numberLocale(languageCode)).format(d);
+    // The Arabic month name, with the digits put back to 0-9: the owner rule
+    // localizes the month and nothing else.
+    return latinDigits(DateFormat.yMMMd(numberLocale(languageCode)).format(d));
   } catch (_) {
     return key;
   }
