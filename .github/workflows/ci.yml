@@ -1,7 +1,9 @@
 name: CI (analyze + test)
 
-on: workflow_dispatch
-
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
 # One run per branch; a newer push cancels the older run.
 concurrency:
   group: ci-${{ github.ref }}
