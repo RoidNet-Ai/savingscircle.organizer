@@ -114,7 +114,7 @@ const List<CurrencyInfo> kCurrencies = [
   CurrencyInfo('CNY', '¥', 'Chinese Yuan', 'يوان صيني'),
   CurrencyInfo('JPY', '¥', 'Japanese Yen', 'ين ياباني', decimals: 0),
   CurrencyInfo('INR', '₹', 'Indian Rupee', 'روبية هندية'),
-  CurrencyInfo('PKR', '₨', 'Pakistani Rupee', 'روبية باكستانية', decimals: 0),
+  CurrencyInfo('PKR', 'Rs', 'Pakistani Rupee', 'روبية باكستانية', decimals: 0),
   CurrencyInfo('RUB', '₽', 'Russian Ruble', 'روبل روسي'),
   CurrencyInfo('SEK', 'kr', 'Swedish Krona', 'كرونة سويدية'),
   CurrencyInfo('NOK', 'kr', 'Norwegian Krone', 'كرونة نرويجية'),
