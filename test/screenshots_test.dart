@@ -137,7 +137,7 @@ void main() {
               lang: lang, membersTab: true));
       testWidgets('reminders ${lang.toUpperCase()}',
           (t) => shot(t, 'reminders', const SettingsPage(),
-              lang: lang, scroll: 650));
+              lang: lang, scroll: 420));
       testWidgets('schedule ${lang.toUpperCase()}',
           (t) => shot(t, 'schedule', const SchedulePage(), lang: lang));
       testWidgets(
