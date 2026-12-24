@@ -330,7 +330,7 @@ class Strings {
       'shareStatement': 'مشاركة كشف الحساب',
       'memberNote': 'ملاحظة خاصة، مثل طريقة إرسال القبض',
       'remindersTitle': 'تذكير بمواعيد الدفع',
-      'remindersSub': 'إشعار مساء اليوم السابق وصباح يوم كل دور',
+      'remindersSub': 'إشعار مساء اليوم السابق وصباح كل دور',
       'notifyTitle': 'الجمعية',
       'notifyTomorrow': '{circle}: يستحق غدًا دفع {amount}. المستلم: {name}.',
       'notifyToday': '{circle}: يستحق اليوم دفع {amount}. المستلم: {name}.',
