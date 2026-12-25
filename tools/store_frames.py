@@ -16,7 +16,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAPTURES = os.path.join(ROOT, "test", "goldens")
-COPY = os.path.join(ROOT, "store", "frames_copy.json")
+# The copy is read from store/sheet_config.py, the same file the copy gates read.
+CONFIG_PATH = os.path.join(ROOT, "store", "sheet_config.py")
 FONT_BOLD = os.path.join(ROOT, "assets", "fonts", "nunito", "Nunito-Bold.ttf")
 FONT_HEAVY = os.path.join(ROOT, "assets", "fonts", "nunito", "Nunito-ExtraBold.ttf")
 FONT_AR_BOLD = os.path.join(ROOT, "assets", "fonts", "tajawal", "Tajawal-Bold.ttf")
@@ -120,9 +121,24 @@ def frame(capture, block, out_path, rtl=False):
     im.save(out_path, optimize=True)
 
 
+def load_config():
+    """CONFIG from store/sheet_config.py, loaded by path so no package is needed."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("sheet_config", CONFIG_PATH)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.CONFIG
+
+
+def as_block(f):
+    """A config frame in the shape frame() draws: one plain headline string."""
+    lines = f["lines"]
+    assert len(lines) == 1 and len(lines[0]) == 1, "frame() draws one plain headline line"
+    return {"capture": f["capture"], "pill": f["pill"], "headline": lines[0][0][0], "sub": f["sub"]}
+
+
 def main():
-    with open(COPY, encoding="utf-8") as fh:
-        blocks = json.load(fh)
+    blocks = {loc: [as_block(f) for f in frames] for loc, frames in load_config()["frames"].items()}
     made = 0
     for locale, frames in blocks.items():
         out_dir = os.path.join(ROOT, "fastlane", "metadata", "android", locale,
