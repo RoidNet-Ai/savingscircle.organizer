@@ -1,4 +1,3 @@
-import 'package:intl/intl.dart';
 import 'format.dart';
 
 /// Currency metadata: ISO code, symbol and localized display name.
