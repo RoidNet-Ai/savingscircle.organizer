@@ -7,6 +7,7 @@ import '../../core/l10n/strings.dart';
 import '../../core/money.dart';
 import '../../core/store/app_store.dart';
 import '../circles/circle_widgets.dart';
+import '../../core/format.dart';
 
 /// Upcoming collections and payouts across every circle, soonest first.
 class SchedulePage extends ConsumerWidget {
@@ -115,7 +116,7 @@ class _DateBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final month = DateFormat.MMM(numberLocale(lang)).format(date);
+    final month = formatSkeleton(date, numberLocale(lang), 'MMM');
     return Container(
       width: 54,
       padding: const EdgeInsets.symmetric(vertical: 8),

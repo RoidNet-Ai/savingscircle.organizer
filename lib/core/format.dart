@@ -83,6 +83,48 @@ String formatMaterialDate(BuildContext context, DateTime date,
       : localizations.formatMediumDate(date));
 }
 
+/// A date in one of intl's skeletons - the named constructors, which build a
+/// formatter and format exactly as a literal pattern does, and which the gate
+/// could not see until 26 December. The skeleton is named here rather than
+/// constructed at the call site, and an unknown one throws instead of falling
+/// back, so a new shape has to be added in one place.
+String formatSkeleton(DateTime date, String locale, String skeleton) {
+  final DateFormat formatter = switch (skeleton) {
+    'yMMMd' => DateFormat.yMMMd(locale),
+    'yMMMMd' => DateFormat.yMMMMd(locale),
+    'MMMd' => DateFormat.MMMd(locale),
+    'MMM' => DateFormat.MMM(locale),
+    'E' => DateFormat.E(locale),
+    'jm' => DateFormat.jm(locale),
+    'yMd' => DateFormat.yMd(locale),
+    _ => throw ArgumentError('skeleton not in the format module: $skeleton'),
+  };
+  return latinDigits(formatter.format(date));
+}
+
+/// The locale's own decimal pattern, to a fixed number of places.
+String formatDecimalDigits(num value, String locale, {int decimals = 2}) =>
+    latinDigits(NumberFormat.decimalPatternDigits(locale: locale, decimalDigits: decimals)
+        .format(value));
+
+/// The locale's own decimal pattern, as many places as the value needs.
+String formatDecimalPattern(num value, String locale) =>
+    latinDigits(NumberFormat.decimalPattern(locale).format(value));
+
+/// Money where the currency is named by its code and intl supplies the symbol
+/// and the placement - simpleCurrency, which is what a paywall usually wants.
+String formatSimpleCurrency(num value, String locale, String name,
+        {int? decimals}) =>
+    latinDigits(NumberFormat.simpleCurrency(
+            locale: locale, name: name, decimalDigits: decimals)
+        .format(value));
+
+/// Money with a currency name and a symbol, formatted the way intl formats it.
+String formatCurrency(num value, String locale, {String? symbol, int? decimals}) =>
+    latinDigits(NumberFormat.currency(
+            locale: locale, symbol: symbol, decimalDigits: decimals)
+        .format(value));
+
 /// A number in a locale the caller chooses, for an app whose own policy is
 /// narrower than this module's. savingscircle.organizer and invoice format money
 /// as 'en' for Turkish and German as well as Arabic - an amount reads 1,234.50

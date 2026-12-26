@@ -9,6 +9,7 @@ import '../../core/iap/paywall_gate.dart';
 import '../../core/iap/pro_service.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/money.dart';
+import '../../core/format.dart';
 
 /// Full-screen paywall. Plans come from RevenueCat offerings, so prices and
 /// trial terms are always the store's own. The close button is always shown.
@@ -106,10 +107,11 @@ class _PaywallPageState extends State<PaywallPage> {
 
   bool _hasTrial(Package p) => _trialDaysOf(p) != null;
 
-  String _perMonth(Package p, String lang) => NumberFormat.simpleCurrency(
-        name: p.storeProduct.currencyCode,
-        locale: numericLocale(lang),
-      ).format(p.storeProduct.price / 12);
+  String _perMonth(Package p, String lang) => formatSimpleCurrency(
+        p.storeProduct.price / 12,
+        numericLocale(lang),
+        p.storeProduct.currencyCode,
+      );
 
   int? _savePct(Package yearly, Package? reference) {
     if (reference == null) return null;

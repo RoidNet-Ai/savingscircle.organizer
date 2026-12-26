@@ -164,7 +164,7 @@ String formatDate(String key, String languageCode) {
     final d = DateTime(p[0], p[1], p[2]);
     // The Arabic month name, with the digits put back to 0-9: the owner rule
     // localizes the month and nothing else.
-    return latinDigits(DateFormat.yMMMd(numberLocale(languageCode)).format(d));
+    return formatSkeleton(d, numberLocale(languageCode), 'yMMMd');
   } catch (_) {
     return key;
   }
