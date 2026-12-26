@@ -1,4 +1,5 @@
 import 'package:intl/intl.dart';
+import 'format.dart';
 
 /// Currency metadata: ISO code, symbol and localized display name.
 class CurrencyInfo {
@@ -139,10 +140,9 @@ CurrencyInfo currencyInfo(String code) => kCurrencies.firstWhere(
 String formatMoney(double amount, String currencyCode, String languageCode) {
   final info = currencyInfo(currencyCode);
   final locale = numericLocale(languageCode);
-  final number = NumberFormat('#,##0.00', locale);
   final formatted = info.decimals == 2
-      ? number.format(amount)
-      : NumberFormat('#,##0.${'0' * info.decimals}', locale).format(amount);
+      ? formatNumberIn(amount, locale, pattern: '#,##0.00')
+      : formatNumberIn(amount, locale, pattern: '#,##0.${'0' * info.decimals}');
   return _withSymbol(formatted, info, languageCode);
 }
 
@@ -152,7 +152,7 @@ String formatMoneyCompact(double amount, String currencyCode, String languageCod
   final locale = numericLocale(languageCode);
   final hasFraction = amount != amount.roundToDouble();
   final pattern = info.decimals == 0 || !hasFraction ? '#,##0' : '#,##0.00';
-  final formatted = NumberFormat(pattern, locale).format(amount);
+  final formatted = formatNumberIn(amount, locale, pattern: pattern);
   return _withSymbol(formatted, info, languageCode);
 }
 
