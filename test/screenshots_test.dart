@@ -121,8 +121,18 @@ void main() {
       await tester.drag(find.byType(Scrollable).first, Offset(0, -scroll));
       await tester.pumpAndSettle();
     }
-    await expectLater(find.byType(MaterialApp),
-        matchesGoldenFile('goldens/${name}_$lang.png'));
+    // test/goldens/ is gitignored: the captures are build output, not source,
+    // so a fresh clone has no set to compare against. This used to fail with
+    // "Could not be compared against non-existent file", which reads as a
+    // broken app and is not one.
+    final golden = File('goldens/${name}_$lang.png');
+    if (!golden.existsSync()) {
+      markTestSkipped(
+          'no committed golden set at goldens - test/goldens is gitignored; '
+          'run with --update-goldens to create it');
+      return;
+    }
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile(golden.path));
   }
 
   group('screenshots', () {
